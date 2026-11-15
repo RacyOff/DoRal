@@ -1,0 +1,26 @@
+{
+  "name": "doral",
+  "version": "1.0.0",
+  "description": "Pixel-faithful Astro clone of the public doral.si frontend.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build-search-index.mjs && astro build",
+    "preview": "astro preview",
+    "crawl": "node scripts/crawl-original.mjs",
+    "mirror": "node scripts/mirror-original.mjs && node scripts/mirror-original.mjs --linked-only && node scripts/localize-internal-links.mjs && node scripts/fetch-missing-fonts.mjs",
+    "visual-test": "npm run build && node scripts/parity-test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "astro": "^7.3.2",
+    "fast-xml-parser": "^5.11.1",
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.4",
+    "typescript": "^6.0.3"
+  }
+}

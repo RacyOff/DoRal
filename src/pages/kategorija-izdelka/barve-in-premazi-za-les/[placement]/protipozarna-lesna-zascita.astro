@@ -1,0 +1,7 @@
+---
+import FireProtectionDocument from '../../../../components/FireProtectionDocument.astro';
+export function getStaticPaths() {
+  return ['notranji-premazi', 'zunanji-premazi'].map(placement => ({ params: { placement }, props: { placement } }));
+}
+---
+<FireProtectionDocument placement={Astro.props.placement} />

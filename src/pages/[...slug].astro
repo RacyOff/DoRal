@@ -1,0 +1,53 @@
+---
+import manifest from '../data/mirror-manifest.json';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { customizePage } from '../lib/customize-page.mjs';
+
+type MirroredPage = {
+  route: string;
+  file: string;
+};
+
+export function getStaticPaths() {
+  const mirrored = (manifest.pages as MirroredPage[])
+    .filter((page) => page.route !== '/')
+    .map((page) => ({
+      params: {
+        slug: page.route.replace(/^\/|\/$/g, ''),
+      },
+      props: {
+        file: page.file,
+      },
+    }));
+  const croatian = (manifest.pages as MirroredPage[])
+    .filter((page) => page.route.startsWith('/en/'))
+    .map((page) => ({
+      params: {
+        slug: page.route.replace(/^\/en\//, 'hr/').replace(/\/$/, ''),
+      },
+      props: {
+        file: page.file,
+      },
+    }));
+  return [...mirrored, ...croatian];
+}
+
+const htmlPath = path.join(process.cwd(), 'src', 'data', 'mirrored', Astro.props.file);
+const html = customizePage(await fs.readFile(htmlPath, 'utf8'), Astro.url.pathname);
+const lang = html.match(/<html[^>]*\blang=["']([^"']+)["']/i)?.[1] ?? 'sl-SI';
+const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+const bodyTag = html.match(/<body([^>]*)>/i)?.[1] ?? '';
+const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? html;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Fragment set:html={head} />
+  </head>
+  <body {...Object.fromEntries([...bodyTag.matchAll(/([^\s=]+)=["']([^"']*)["']/g)].map((m) => [m[1], m[2]]))}>
+    <Fragment set:html={body} />
+    <script is:inline src="/local-search.js"></script>
+  </body>
+</html>

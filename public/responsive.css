@@ -1,0 +1,106 @@
+/* Keep the original layout while fitting its gutters and controls to small screens. */
+.elementor .elementor-top-section > .elementor-container.elementor-column-gap-wider > .elementor-row,
+.elementor .elementor-section-full_width > .elementor-container.elementor-column-gap-default > .elementor-row {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+}
+
+@media (max-width: 1279px) {
+  .elementor .elementor-section-full_width > .elementor-container > .elementor-row,
+  .elementor .elementor-section-stretched > .elementor-container > .elementor-row,
+  .elementor-location-single .elementor-top-section > .elementor-container > .elementor-row,
+  .elementor .elementor-element-eab3a6d > .elementor-container > .elementor-row {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .elementor-location-header .top_header .elementor-element.elementor-widget-icon-list .elementor-icon-list-items.elementor-inline-items {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 20px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .elementor-location-header .top_header .elementor-element.elementor-widget-icon-list .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .elementor .elementor-element.elementor-widget-industrium_step_carousel .step-carousel-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .elementor-widget-industrium_step_carousel .steps-slider-container { min-width: 0; }
+  .elementor-widget-industrium_step_carousel .owl-carousel.owl-theme .owl-nav {
+    left: 0 !important;
+    right: 0 !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .elementor .elementor-column,
+  .elementor .elementor-widget-wrap,
+  .elementor .e-con-inner { min-width: 0; }
+
+  .elementor-location-header .elementor-element.elementor-widget-nav-menu .elementor-nav-menu--dropdown.elementor-nav-menu__container {
+    max-height: calc(100vh - var(--doral-menu-top, 90px) - var(--doral-menu-bottom, 0px) - 8px);
+    max-height: calc(100dvh - var(--doral-menu-top, 90px) - var(--doral-menu-bottom, 0px) - 8px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .elementor-location-header .elementor-nav-menu--dropdown a {
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .elementor-location-header .elementor-menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  .elementor-location-header .dgwt-wcas-search-wrapp.dgwt-wcas-layout-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+  }
+  .elementor-location-header .elementor-nav-menu--dropdown .sub-arrow {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .elementor input:not([type="checkbox"]):not([type="radio"]),
+  .elementor select,
+  .elementor textarea,
+  .dgwt-wcas-search-input { font-size: 16px; }
+
+  .elementor-popup-modal .dialog-widget-content {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+  .elementor-popup-modal .dialog-message { max-width: calc(100vw - 24px); }
+  .woocommerce-breadcrumb { overflow-wrap: anywhere; }
+  .doral-aerospace-card .industrium-button { min-height: 44px; }
+}
+
+@media (max-width: 575px) {
+  .elementor .elementor-element.elementor-widget-industrium_special_text .special-text {
+    font-size: clamp(48px, 18vw, 90px);
+  }
+  .doral-hitri-kontakt a { display: inline-flex; align-items: center; min-height: 44px; }
+  .elementor-widget-industrium_step_carousel .owl-nav button { min-width: 44px; min-height: 44px; }
+}

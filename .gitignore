@@ -1,0 +1,44 @@
+# Odvisnosti (obnovijo se z `npm ci`)
+node_modules/
+
+# Astro/Vite generirani izhod in lokalni predpomnilnik
+dist/
+.astro/
+
+# Izhodi vizualnih in Playwright testov
+reference/
+test-results/
+playwright-report/
+blob-report/
+.qa-*.png
+
+# Začasne datoteke in dnevniki
+tmp/
+temp/
+*.log
+*.tmp
+*.temp
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Lokalne nastavitve in skrivnosti
+.env
+.env.*
+!.env.example
+.envrc
+
+# Urejevalniki in operacijski sistem
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Lokalna pokritost testov
+coverage/
+.nyc_output/

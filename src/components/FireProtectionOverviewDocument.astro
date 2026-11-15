@@ -1,0 +1,21 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { customizePage, fireProtectionOverviewPage } from '../lib/customize-page.mjs';
+
+const { english = false } = Astro.props;
+const file = english ? 'en__product-category__paints-and-coatings-for-wood.html' : 'kategorija-izdelka__barve-in-premazi-za-les.html';
+const source = await fs.readFile(path.join(process.cwd(), 'src/data/mirrored', file), 'utf8');
+const html = customizePage(fireProtectionOverviewPage(source, english), Astro.url.pathname);
+const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+const bodyTag = html.match(/<body([^>]*)>/i)?.[1] ?? '';
+const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+---
+<!doctype html>
+<html lang={Astro.url.pathname.startsWith('/hr/') ? 'hr-HR' : english ? 'en-US' : 'sl-SI'}>
+  <head><Fragment set:html={head} /></head>
+  <body {...Object.fromEntries([...bodyTag.matchAll(/([^\s=]+)=["']([^"']*)["']/g)].map(m => [m[1], m[2]]))}>
+    <Fragment set:html={body} />
+    <script is:inline src="/local-search.js"></script>
+  </body>
+</html>

@@ -1,0 +1,354 @@
+.doral-aviation-page, .doral-aviation-page * { box-sizing: border-box; }
+body.home [id^="rev_slider_"][id$="_wrapper"] { visibility: visible !important; background: #041c2c url('/media/home-video-poster.jpg') center center / cover no-repeat !important; }
+body.home [id^="rev_slider_"][id$="_wrapper"] rs-module, body.home [id^="rev_slider_"][id$="_wrapper"] rs-slides, body.home [id^="rev_slider_"][id$="_wrapper"] rs-slide { background: transparent url('/media/home-video-poster.jpg') center center / cover no-repeat; }
+body.home [id^="rev_slider_"][id$="_wrapper"] .rev-slidebg[src*="home-video-poster"] { visibility: visible !important; opacity: 1 !important; }
+.doral-aviation-hero { padding: 65px 40px 85px; background: linear-gradient(#ffffff94, #ffffff94), url('/media/FIA_SAAB.jpg') center 58% / cover; }
+.doral-aviation-hero h1 { max-width: 1360px; margin: 0 auto; padding: 0 10px; color: #041c2c; font-size: clamp(38px, 4.2vw, 60px); font-weight: 700; line-height: 1.2; }
+.doral-aviation-body { position: relative; width: calc(100% - 80px); max-width: 1360px; margin: -30px auto 100px; padding: 70px 50px; background: #fff; box-shadow: 2px 0 20px #80808080; }
+.doral-aviation-body p { color: #555; line-height: 1.8; }
+.doral-aviation-intro { max-width: 1040px; margin-bottom: 55px; }
+.doral-aviation-eyebrow { margin: 0 0 10px !important; color: #f53343 !important; font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.doral-aviation-body h2 { margin: 0 0 20px; color: #041c2c; font-size: 30px; line-height: 1.3; }
+.doral-aviation-body h3 { margin: 0 0 15px; color: #041c2c; font-size: 21px; line-height: 1.4; }
+.doral-aviation-partners { display: grid; grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr); align-items: center; gap: clamp(32px, 6vw, 80px); padding: 42px; margin-bottom: 55px; background: #f4f6f7; border-left: 5px solid #f53343; }
+.doral-aviation-partner-logo { padding: 25px; background: #fff; }
+.doral-aviation-partner-logo img { display: block; width: 100%; height: auto; }
+.elementor-element-8b5be4d .partner-logo { display: block; width: 58%; height: 100px; object-fit: contain; object-position: left center; margin-bottom: 10px; }
+.doral-aviation-partners .doral-norflam-button { margin-top: 12px; }
+.doral-aviation-catalogue__heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 24px; }
+.doral-aviation-catalogue__heading > div { max-width: 830px; }
+.doral-aviation-catalogue__heading > a { flex: 0 0 auto; color: #041c2c; font-size: 13px; font-weight: 700; border-bottom: 2px solid #f53343; padding-bottom: 8px; }
+.doral-aviation-catalogue iframe { display: block; width: 100%; height: 780px; border: 1px solid #d8e0e4; background: #eef2f4; }
+.doral-aviation-partner-grid, .doral-aviation-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.doral-aviation-partner-grid { margin-top: 25px; gap: 20px; }
+.doral-aviation-partner-grid article { padding: 25px; background: #f4f6f7; }
+.doral-aviation-partner-grid p, .doral-aviation-product-grid p { font-size: 15px; }
+.doral-aviation-product-grid a { display: inline-block; color: #041c2c; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.doral-aviation-product-grid a:hover { color: #f53343; }
+@media (max-width: 991px) {
+  .doral-aviation-hero { padding: 35px 25px 65px; }
+  .doral-aviation-body { width: calc(100% - 50px); margin-bottom: 60px; padding: 40px 30px; }
+  .doral-aviation-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
+  .doral-aviation-partner-grid { grid-template-columns: 1fr; }
+  .doral-aviation-partners { grid-template-columns: 1fr; }
+  .doral-aviation-partner-logo { max-width: 460px; }
+  .doral-aviation-catalogue iframe { height: 600px; }
+}
+@media (max-width: 575px) {
+  .doral-aviation-product-grid { grid-template-columns: 1fr; }
+  .doral-aviation-body { padding: 30px; }
+  .doral-aviation-partners { padding: 28px 24px; }
+  .doral-aviation-catalogue__heading { align-items: flex-start; flex-direction: column; }
+  .doral-aviation-catalogue iframe { height: 460px; }
+}
+.doral-certifications {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1.5vw, 20px);
+  width: 800px;
+  min-width: 650px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.elementor .doral-certifications-widget { flex: 0 0 100%; width: 100%; max-width: 100%; margin-top: 30px; }
+.doral-certifications-widget .elementor-widget-container { overflow-x: auto; }
+.elementor .elementor-widget-image.elementor-widget:has(.doral-certifications) { width: 100%; }
+.doral-certification { position: relative; overflow: hidden; width: 100%; aspect-ratio: 200 / 123; }
+.elementor .elementor-widget-image .doral-certification img { position: absolute; display: block; top: 0; left: 0; width: 100%; max-width: none; height: 100%; object-fit: contain; }
+.elementor .elementor-widget-image .doral-certification-2021 img,
+.elementor .elementor-widget-image .doral-certification-2022 img { width: 200%; object-fit: fill; }
+.elementor .elementor-widget-image .doral-certification-2022 img { left: -100%; }
+.elementor .elementor-widget-image .doral-certification-2023 img,
+.elementor .elementor-widget-image .doral-certification-2024 img { width: 115%; height: 115%; top: -7.5%; left: -7.5%; object-fit: fill; }
+.elementor .elementor-widget-image .doral-certification-2025 img { width: 82%; height: 108%; top: -4%; left: 9%; object-fit: fill; }
+/* Keep the reference decoration below the anniversary lettering. */
+.elementor .elementor-element.elementor-element-dbd0a35 { top: 100px; }
+.elementor .elementor-section.elementor-element-7a27572 { padding-bottom: 32px; }
+.elementor .elementor-element.elementor-element-9f0f5f3 .special-text,
+.elementor .elementor-element.elementor-element-5c39e32 .special-text { font-family: "Nunito Sans", Arial, Helvetica, sans-serif; font-weight: 700; }
+.elementor .elementor-element.elementor-element-9f0f5f3 .special-text { font-size: clamp(64px, 17vw, 300px); line-height: 1.1; letter-spacing: -0.04em; }
+.elementor .elementor-element.elementor-element-9f0f5f3 .special-text-effect-stroke,
+.elementor .elementor-element.elementor-element-5c39e32 .special-text-effect-stroke { opacity: 0.75; -webkit-text-stroke: 2px #c92332; }
+@media (min-width: 992px) {
+  .elementor .elementor-section.doral-topics-bottom-row > .elementor-container > .elementor-row > .elementor-column { width: 25%; }
+}
+.doral-aerospace-column > .elementor-element-populated { margin-bottom: 25px; }
+.doral-topics-bottom-row .doral-aerospace-column > .elementor-element-populated > .elementor-widget-wrap { padding: 15px; }
+.doral-aerospace-card { width: 100%; }
+.doral-aerospace-image { display: block; }
+.doral-aerospace-image img { display: block; width: 100%; aspect-ratio: 800 / 722; object-fit: cover; }
+.doral-aerospace-image img { transition: filter 300ms ease; }
+.doral-aerospace-image:hover img, .doral-aerospace-image:focus-visible img { filter: brightness(0.5); }
+.doral-home-fire-protection .elementor-image img { width: 520px; aspect-ratio: 520 / 350; object-fit: cover; }
+.doral-fire-overview .elementor-image img { width: 100%; aspect-ratio: 520 / 350; object-fit: cover; }
+.doral-fire-product-card, .doral-fire-product-card *, .doral-norflam-page, .doral-norflam-page * { box-sizing: border-box; }
+.doral-fire-products__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 36px; }
+.doral-fire-product-card { display: flex; flex-direction: column; min-width: 0; }
+.doral-fire-product-card h2 { margin: 0 0 14px; color: #041c2c; font-size: 20px; line-height: 1.45; }
+.doral-fire-product-card h2 a { color: inherit; }
+.doral-fire-product-card h2 a:hover, .doral-fire-product-card h2 a:focus-visible { color: #f53343; }
+.doral-fire-product-card p { margin: 0 0 22px; color: #65727a; font-size: 15px; line-height: 1.65; }
+.doral-fire-product-card__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding: 0 0 10px; color: #041c2c; border-bottom: 1px solid #60717b; font-size: 13px; font-weight: 500; }
+.doral-fire-product-card__link svg { flex: 0 0 13px; width: 13px; height: 13px; fill: none; stroke: currentColor; }
+.doral-fire-product-card__link:hover, .doral-fire-product-card__link:focus-visible { color: #f53343; border-color: #f53343; }
+
+.doral-norflam-page { width: calc(100% - 80px); max-width: 1360px; margin: 65px auto 105px; color: #041c2c; }
+.doral-norflam-breadcrumb { display: flex; flex-wrap: wrap; gap: 5px 7px; margin: 0 0 28px; color: #4f5e67; font-size: 15px; line-height: 1.5; }
+.doral-norflam-breadcrumb a { color: #041c2c; }
+.doral-norflam-breadcrumb a:hover, .doral-norflam-breadcrumb a:focus-visible { color: #f53343; }
+.doral-norflam-product { display: grid; grid-template-columns: minmax(320px, .8fr) minmax(0, 1.3fr); min-height: 610px; background: #fff; box-shadow: 2px 0 20px #80808040; }
+.doral-norflam-product__visual { min-height: 610px; overflow: hidden; background: #041c2c; }
+.doral-norflam-product__visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+.doral-norflam-product__visual--package { display: grid; place-items: center; padding: clamp(36px, 5vw, 72px); background: #f3f5f6; }
+.doral-norflam-product__visual--package img { object-fit: contain; object-position: center; }
+.doral-norflam-product__visual--white-product { background: #fff; }
+.doral-norflam-product__content { align-self: center; padding: 55px 58px; }
+.doral-norflam-product__eyebrow { margin: 0 0 8px; color: #f53343; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.doral-norflam-product h1 { margin: 0 0 22px; color: #041c2c; font-size: clamp(35px, 3.5vw, 52px); line-height: 1.12; overflow-wrap: anywhere; }
+.doral-norflam-product__lead { margin: 0 0 32px; color: #344650; font-size: 18px; line-height: 1.75; }
+.doral-norflam-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin: 0 0 35px; }
+.doral-norflam-facts div { padding-left: 18px; border-left: 3px solid #f53343; }
+.doral-norflam-facts dt { margin-bottom: 4px; font-weight: 700; }
+.doral-norflam-facts dd { margin: 0; color: #627079; line-height: 1.45; }
+.doral-norflam-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.doral-norflam-actions > a:not(.doral-norflam-button) { color: #041c2c; font-size: 14px; font-weight: 600; border-bottom: 1px solid #041c2c; }
+.doral-norflam-actions > a:not(.doral-norflam-button):hover, .doral-norflam-actions > a:not(.doral-norflam-button):focus-visible { color: #f53343; border-color: #f53343; }
+.doral-norflam-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 24px; color: #fff; background: #041c2c; font-size: 14px; font-weight: 700; }
+.doral-norflam-button:hover, .doral-norflam-button:focus-visible { color: #fff; background: #f53343; }
+.doral-norflam-actions--grid { display: grid; grid-template-columns: minmax(205px, .8fr) minmax(280px, 1.2fr); grid-template-areas: 'inquiry first-document' 'website second-document'; align-items: center; gap: 18px; max-width: 720px; }
+.doral-norflam-actions--grid > .doral-norflam-button { grid-area: inquiry; justify-self: start; }
+.doral-norflam-actions--grid > a:nth-child(2) { grid-area: first-document; justify-self: start; }
+.doral-norflam-actions--grid > a:nth-child(3) { grid-area: second-document; justify-self: start; }
+.doral-norflam-actions--grid > .doral-norflam-actions__website { grid-area: website; justify-self: start; }
+.doral-norflam-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 38px; }
+.doral-norflam-details article { padding: 31px 30px 34px; background: #eef2f4; }
+.doral-norflam-details h2 { margin: 0 0 18px; color: #041c2c; font-size: 22px; line-height: 1.3; }
+.doral-norflam-details ul { margin: 0; padding: 0; list-style: none; }
+.doral-norflam-details li { position: relative; margin: 9px 0; padding-left: 21px; color: #4e5d66; font-size: 15px; line-height: 1.6; }
+.doral-norflam-details li::before { content: '›'; position: absolute; left: 0; color: #f53343; font-size: 20px; line-height: 1.25; }
+.doral-norflam-note { margin-top: 28px; padding: 22px 26px; color: #45545d; background: #fff; border-left: 4px solid #f53343; box-shadow: 2px 4px 16px #002b4512; font-size: 15px; line-height: 1.65; }
+.doral-aerospace-card h2 { margin: 24px 0 18px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.doral-aerospace-card h2 a, .doral-aerospace-card .industrium-button { color: #fff; }
+.doral-aerospace-card h2 a:hover { color: #ffdf00; }
+.doral-aerospace-card .industrium-button { display: inline-flex; align-items: center; gap: 20px; padding: 0 0 10px; border-bottom: 1px solid #fff; font-size: 13px; font-weight: 500; line-height: 1; }
+.doral-aerospace-card .industrium-button svg { display: block; position: static; width: 13px; height: 13px; margin: 0; opacity: 1; transform: none; fill: none; stroke: currentColor; stroke-width: 1; }
+.doral-aerospace-card .industrium-button svg path { fill: none; stroke: currentColor; stroke-dasharray: none; stroke-dashoffset: 0; }
+.elementor-15873 .doral-aviation-category-card { z-index: 1; }
+.elementor-15873 .doral-aviation-category-card .elementor-widget-image > .elementor-widget-container { margin: 0 0 25px; }
+.elementor-15873 .doral-aviation-category-card .elementor-image a { display: block; }
+.elementor-15873 .doral-aviation-category-card .elementor-image img { display: block; width: 100%; aspect-ratio: 1108 / 1000; object-fit: cover; transition: filter .8s; }
+.elementor-15873 .doral-aviation-category-card .elementor-widget-image:hover img { filter: brightness(50%) contrast(100%) saturate(100%) blur(.4px); }
+.elementor-15873 .doral-aviation-category-card .elementor-heading-title { color: #fff; font-size: 22px; }
+.elementor-15873 .doral-aviation-category-card .elementor-widget-industrium_button > .elementor-widget-container { margin: 15px 0 0; }
+.elementor-15873 .doral-aviation-category-card .button-container { text-align: left; }
+.elementor-15873 .doral-aviation-category-card .industrium-button { color: #fff; background-image: linear-gradient(0deg, #fff 0%, #fff 100%); }
+.elementor-15873 .doral-aviation-category-card .industrium-button::after { color: #fff; }
+.elementor-15873 .doral-aviation-category-card .industrium-button svg { stroke: #fff; }
+.elementor-15873 .doral-aviation-category-card .industrium-button:hover { color: var(--e-global-color-65ce7d2); }
+.elementor-16871 .elementor-element.elementor-element-c245a40 { --padding-top: 0px; --padding-bottom: 24px; }
+.doral-fire-protection-hero { padding: 65px 40px 85px; background-position: center; background-size: cover; }
+.doral-fire-protection-page--internal .doral-fire-protection-hero { background-image: linear-gradient(#ffffff78, #ffffff78), url('/wp-content/uploads/2023/04/notranje_povrsine.jpg'); }
+.doral-fire-protection-page--external .doral-fire-protection-hero { background-image: linear-gradient(#ffffff70, #ffffff70), url('/media/treet-wood-up-paris.jpg'); }
+.doral-fire-protection-hero h1 { max-width: 1360px; margin: 0 auto; padding: 0 10px; color: #041c2c; font-size: clamp(36px, 4.2vw, 60px); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.doral-fire-protection-body { position: relative; box-sizing: border-box; width: calc(100% - 80px); max-width: 1360px; margin: -40px auto 100px; padding: 70px 50px; background: #fff; box-shadow: 2px 0 20px #80808040; }
+.doral-fire-protection-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px; }
+.doral-fire-protection-body h2 { margin: 0 0 20px; color: #041c2c; font-size: 24px; line-height: 1.4; }
+.doral-fire-protection-body p, .doral-fire-protection-body li { color: #555; font-size: 18px; line-height: 1.8; }
+.doral-fire-protection-body ul { margin: 0; padding: 0; list-style: none; }
+.doral-fire-protection-body li { position: relative; padding-left: 28px; margin: 10px 0; }
+.doral-fire-protection-product-list { margin-top: 45px; padding-top: 40px; border-top: 1px solid #dce3e7; }
+.doral-fire-protection-product-list > h2 { margin-bottom: 28px; }
+.doral-fire-protection-brand-link { margin-top: 36px; }
+.doral-fire-protection-body .doral-fire-product-card h2 { margin: 0 0 14px; font-size: 20px; line-height: 1.45; }
+.doral-fire-protection-body .doral-fire-product-card p { margin: 0 0 22px; color: #65727a; font-size: 15px; line-height: 1.65; }
+.doral-fire-protection-body li::before { content: '›'; position: absolute; top: 0; left: 0; font-size: 24px; }
+@media (max-width: 1439px) {
+  .doral-fire-protection-body { margin-left: 40px; margin-right: 40px; }
+}
+@media (max-width: 991px) {
+  .elementor .elementor-column.doral-aerospace-column { width: 100%; }
+  .doral-fire-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doral-norflam-page { width: calc(100% - 50px); margin: 45px 25px 75px; }
+  .doral-norflam-product { grid-template-columns: 1fr; }
+  .doral-norflam-product__visual { min-height: 420px; max-height: 520px; }
+  .doral-norflam-details { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 991px) and (min-width: 576px) {
+  .elementor-15873 .elementor-column.doral-aviation-category-card { width: 100%; }
+}
+@media (max-width: 767px) {
+  .doral-aerospace-card h2 { margin-top: 22px; }
+  .doral-fire-protection-hero { padding: 35px 25px 65px; }
+  .doral-fire-protection-body { width: calc(100% - 50px); margin: -30px 25px 60px; padding: 30px; }
+  .doral-fire-protection-columns { grid-template-columns: 1fr; gap: 25px; }
+  .doral-fire-products__grid { grid-template-columns: 1fr; }
+  .doral-norflam-product__content { padding: 38px 30px 42px; }
+  .doral-norflam-facts { grid-template-columns: 1fr; }
+  .doral-norflam-actions--grid { grid-template-columns: 1fr; grid-template-areas: 'inquiry' 'first-document' 'second-document' 'website'; }
+}
+@media (max-width: 575px) {
+  .doral-topics-bottom-row .doral-aerospace-column > .elementor-element-populated > .elementor-widget-wrap { padding: 0 !important; }
+  .elementor-15873 .doral-aviation-category-card > .elementor-element-populated { margin: 0 0 40px; }
+}
+.doral-team, .doral-team * { box-sizing: border-box; }
+.doral-team { --doral-rdeca: #f53343; padding: 42px 28px 60px; width: 100%; }
+.doral-team__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.doral-team-card { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 34px 26px 30px; background: linear-gradient(145deg, #e2e7ea, #f4f6f7); border: 1px solid #d3dce1; box-shadow: 0 7px 20px #002b4514; text-align: center; transition: transform 180ms ease, box-shadow 180ms ease; }
+.doral-team-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, #000 82%, #f53343 82%); }
+.doral-team-card:hover { transform: translateY(-3px); box-shadow: 0 12px 27px #002b4524; }
+.doral-team-card h3 { margin: 0 0 12px; color: #002b45; font-size: clamp(21px, 1.7vw, 25px); font-weight: 600; line-height: 1.3; }
+.doral-team-card .doral-team-card__role { margin: 0 0 24px; color: #4f5a61; font-size: 16px; line-height: 1.55; max-width: 290px; }
+.doral-team-card__contacts { display: flex; flex-direction: column; gap: 10px; margin-top: auto; max-width: 100%; }
+.doral-team-card__contacts a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; color: #002b45; font-size: 15px; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.doral-team-card__contacts a span { min-width: 0; overflow-wrap: anywhere; }
+.doral-team-card__contacts a:hover, .doral-team-card__contacts a:focus-visible { color: #f53343; }
+.doral-team-card__contacts a:focus-visible { outline: 2px solid #002b45; outline-offset: 4px; }
+.doral-team-card__contacts svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1101px) {
+  .doral-team__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .doral-team-card { grid-column: span 2; }
+  .doral-team-card--viktor { grid-column: 2 / span 2; }
+  .doral-team-card--warehouse { grid-column: 4 / span 2; }
+}
+@media (max-width: 1100px) {
+  .doral-team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doral-team-card--warehouse { grid-column: auto; justify-self: stretch; width: auto; }
+}
+@media (max-width: 640px) {
+  .doral-team { padding: 36px 16px 45px; }
+  .elementor .elementor-element.elementor-element-5c39e32.elementor-widget-industrium_special_text .special-text { font-size: clamp(28px, 8vw, 48px); letter-spacing: -0.03em; }
+  .doral-team__grid { grid-template-columns: 1fr; gap: 16px; }
+  .doral-team-card { padding: 28px 20px 25px; }
+  .doral-team-card__contacts a { min-height: 44px; }
+  .doral-team-card--warehouse { grid-column: auto; width: 100%; }
+}
+
+/* Brochures and flyers: overview and material pages. */
+.doral-publication-overview, .doral-publication-overview * { box-sizing: border-box; }
+.doral-publication-overview { width: calc(100% - 80px); max-width: 1360px; margin: 72px auto 110px; }
+.doral-publication-overview__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+.doral-publication-overview__card { overflow: hidden; background: #fff; border: 1px solid #dce3e7; box-shadow: 2px 8px 24px #002b4514; }
+.doral-publication-overview__image { display: block; overflow: hidden; }
+.doral-publication-overview__image img { display: block; width: 100%; height: 310px; object-fit: cover; transition: transform 300ms ease, filter 300ms ease; }
+.doral-publication-overview__image:hover img, .doral-publication-overview__image:focus-visible img { transform: scale(1.025); filter: brightness(.82); }
+.doral-publication-overview__content { padding: 34px 36px 38px; }
+.doral-publication-overview__eyebrow { margin: 0 0 8px; color: #f53343; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.doral-publication-overview__content h2 { margin: 0 0 14px; color: #002b45; font-size: clamp(30px, 3vw, 42px); }
+.doral-publication-overview__content h2 a { color: inherit; }
+.doral-publication-overview__content > p:not(.doral-publication-overview__eyebrow) { min-height: 58px; margin: 0 0 22px; color: #58656d; font-size: 16px; line-height: 1.7; }
+.doral-publication-overview__links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.doral-publication-overview__links a { padding: 8px 13px; color: #002b45; background: #eef2f4; font-size: 13px; font-weight: 600; }
+.doral-publication-overview__links a:hover, .doral-publication-overview__links a:focus-visible { color: #fff; background: #002b45; }
+.doral-publication-overview__button { display: inline-flex; align-items: center; gap: 14px; color: #002b45; font-size: 14px; font-weight: 700; border-bottom: 2px solid #f53343; padding-bottom: 8px; }
+.doral-publication-overview__button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; }
+#brochures, #flyers, #colour-charts, #stylewood { scroll-margin-top: 180px; }
+.doral-publication-parity-additions .elementor-widget-image { margin: 0 !important; text-align: center; }
+.doral-publication-parity-additions .elementor-widget-image img { display: block; width: 100%; height: 270px; object-fit: contain; }
+.doral-publication-parity-additions .elementor-heading-title { margin: 22px 0 0; color: #001f33; font-size: 20px !important; font-weight: 700; line-height: 1.25 !important; }
+.doral-publication-card-grid, .doral-publication-card-grid * { box-sizing: border-box; }
+.doral-publication-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 42px 28px; width: 100%; max-width: 1340px; margin: 38px auto 72px; }
+.doral-publication-card { display: flex; flex-direction: column; min-width: 0; }
+.doral-publication-card--featured { width: 100%; }
+.doral-publication-card__image { display: flex; align-items: center; justify-content: center; overflow: hidden; aspect-ratio: 450 / 515; background: #fff; }
+.doral-publication-card__image img { display: block; width: auto; max-width: 70%; height: auto; max-height: 82%; object-fit: contain; filter: drop-shadow(4px 8px 5px rgba(0, 31, 51, .22)); transition: transform 300ms ease, filter 300ms ease; }
+.doral-publication-card__image:hover img, .doral-publication-card__image:focus-visible img { transform: scale(1.025); filter: drop-shadow(5px 10px 6px rgba(0, 31, 51, .26)) brightness(.9); }
+.doral-publication-card--featured .doral-publication-card__image { position: relative; }
+.doral-publication-card--featured .doral-publication-card__image img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+.doral-publication-card--featured .doral-publication-card__image:hover img, .doral-publication-card--featured .doral-publication-card__image:focus-visible img { transform: translateX(-50%) scale(1.025); }
+.doral-publication-card h3 { margin: 22px 0 18px; color: #001f33; font-size: 20px; font-weight: 700; line-height: 1.28; }
+.doral-publication-card h3 a { color: inherit; }
+.doral-publication-card h3 a:hover, .doral-publication-card h3 a:focus-visible { color: #f53343; }
+.doral-publication-card__button { display: inline-flex; align-items: center; gap: 20px; align-self: flex-start; margin-top: auto; padding: 0 0 10px; color: #001f33; background: transparent; border-bottom: 1px solid #60717b; font-size: 13px; font-weight: 600; line-height: 1; }
+.doral-publication-card__button:hover, .doral-publication-card__button:focus-visible { color: #f53343; border-color: #f53343; }
+.doral-publication-card__button svg { position: static; display: block; width: 13px; height: 20px; margin: 0; opacity: 1; transform: none; fill: none; stroke: currentColor; }
+.doral-publication-supplement { display: grid; grid-template-columns: minmax(210px, 320px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 64px); width: calc(100% - 80px); max-width: 1220px; margin: 34px auto 70px; padding: 34px; background: #f4f6f7; border-left: 5px solid #f53343; box-sizing: border-box; }
+.doral-publication-supplement__visual { display: flex; align-items: center; justify-content: center; min-height: 210px; padding: 24px; background: #fff; }
+.doral-publication-supplement__visual img { display: block; width: 100%; max-height: 210px; object-fit: contain; }
+.doral-publication-supplement__eyebrow { margin: 0 0 8px; color: #f53343; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.doral-publication-supplement h3 { margin: 0 0 13px; color: #002b45; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; }
+.doral-publication-supplement h3 a { color: inherit; }
+.doral-publication-supplement p:not(.doral-publication-supplement__eyebrow) { margin: 0 0 22px; color: #58656d; font-size: 16px; line-height: 1.7; }
+.doral-publication-supplement__link { display: inline-flex; color: #002b45; font-size: 13px; font-weight: 700; border-bottom: 2px solid #f53343; padding-bottom: 7px; }
+.doral-home-fire-protection img[src*="treet-wood-up-paris"] { object-fit: cover; }
+
+@media (max-width: 991px) {
+  .doral-publication-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .doral-publication-overview { width: calc(100% - 40px); margin: 45px 20px 70px; }
+  .doral-publication-overview__grid { grid-template-columns: 1fr; gap: 24px; }
+  .doral-publication-overview__image img { height: 230px; }
+  .doral-publication-overview__content { padding: 27px 24px 30px; }
+  .doral-publication-overview__content > p:not(.doral-publication-overview__eyebrow) { min-height: 0; }
+  .doral-publication-parity-additions .elementor-widget-image img { height: auto; }
+  .doral-publication-supplement { grid-template-columns: 1fr; width: calc(100% - 40px); margin: 25px 20px 55px; padding: 24px; }
+  .doral-publication-supplement__visual { min-height: 170px; }
+}
+
+@media (max-width: 575px) {
+  .doral-publication-card-grid { grid-template-columns: 1fr; width: calc(100% - 40px); margin: 30px 20px 55px; gap: 34px; }
+}
+
+/* References: keep all existing cards on one page, grouped by coating material. */
+.doral-reference-groups { display: block !important; width: 100%; }
+.doral-reference-section { padding-top: 8px; scroll-margin-top: 170px; }
+.doral-reference-section + .doral-reference-section { margin-top: 82px; }
+.doral-reference-section__title { position: relative; margin: 0 0 36px; padding-bottom: 16px; color: #002b45; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15; }
+.doral-reference-section__title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 82px; height: 5px; background: linear-gradient(90deg, #000 72%, #f53343 72%); border-radius: 999px; }
+.doral-reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+
+@media (max-width: 991px) {
+  .doral-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 575px) {
+  .doral-reference-section + .doral-reference-section { margin-top: 58px; }
+  .doral-reference-section__title { margin-bottom: 28px; }
+  .doral-reference-grid { grid-template-columns: 1fr; }
+}
+.doral-language-switcher {
+  position: fixed;
+  z-index: 99999;
+  right: 18px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: rgba(17, 24, 39, .92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+  transform: translateY(-50%);
+  backdrop-filter: blur(10px);
+}
+
+.doral-language-switcher a {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font: 700 11px/1 Manrope, sans-serif;
+  text-decoration: none;
+}
+
+.doral-language-switcher a:hover,
+.doral-language-switcher a:focus-visible,
+.doral-language-switcher a[aria-current="page"] {
+  color: #111827;
+  background: #f5b335;
+}
+
+@media (max-width: 767px) {
+  .doral-language-switcher {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: row;
+    transform: none;
+  }
+}

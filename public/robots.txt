@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doral.si/sitemap.xml
