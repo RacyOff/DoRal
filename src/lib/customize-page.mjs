@@ -93,11 +93,38 @@ function addAviationCategoryCard(html, english = false, croatian = false) {
   return html.slice(0, sectionRange.start) + section + html.slice(sectionRange.end);
 }
 
-function addWoodFireCategoryCard(html, route, english) {
+const woodCategoryRoutes = {
+  sl: {
+    root: '/kategorija-izdelka/barve-in-premazi-za-les/',
+    internal: '/kategorija-izdelka/barve-in-premazi-za-les/notranji-premazi/',
+    external: '/kategorija-izdelka/barve-in-premazi-za-les/zunanji-premazi/',
+    fire: '/kategorija-izdelka/barve-in-premazi-za-les/protipozarna-lesna-zascita/',
+    internalFire: '/kategorija-izdelka/barve-in-premazi-za-les/notranji-premazi/protipozarna-lesna-zascita/',
+    externalFire: '/kategorija-izdelka/barve-in-premazi-za-les/zunanji-premazi/protipozarna-lesna-zascita/',
+  },
+  en: {
+    root: '/en/product-category/paints-and-coatings-for-wood/',
+    internal: '/en/product-category/paints-and-coatings-for-wood/internal-coatings/',
+    external: '/en/product-category/paints-and-coatings-for-wood/external-coatings/',
+    fire: '/en/product-category/paints-and-coatings-for-wood/fire-protection-for-wood/',
+    internalFire: '/en/product-category/paints-and-coatings-for-wood/internal-coatings/fire-protection-for-wood/',
+    externalFire: '/en/product-category/paints-and-coatings-for-wood/external-coatings/fire-protection-for-wood/',
+  },
+  hr: {
+    root: '/hr/product-category/paints-and-coatings-for-wood/',
+    internal: '/hr/product-category/paints-and-coatings-for-wood/internal-coatings/',
+    external: '/hr/product-category/paints-and-coatings-for-wood/external-coatings/',
+    fire: '/hr/product-category/paints-and-coatings-for-wood/fire-protection-for-wood/',
+    internalFire: '/hr/product-category/paints-and-coatings-for-wood/internal-coatings/fire-protection-for-wood/',
+    externalFire: '/hr/product-category/paints-and-coatings-for-wood/external-coatings/fire-protection-for-wood/',
+  },
+};
+
+function addWoodFireCategoryCard(html, route, english, croatian = false) {
   if (html.includes('doral-fire-category-card')) return html;
-  const routes = english ? woodCategoryRoutes.en : woodCategoryRoutes.sl;
+  const routes = croatian ? woodCategoryRoutes.hr : english ? woodCategoryRoutes.en : woodCategoryRoutes.sl;
   const variants = {
-    [routes.root]: { sectionId: '397fe7b', sourceCardId: 'de285ae', fromWidth: 'elementor-col-50', toWidth: 'elementor-col-50', href: routes.fire, image: '/media/norflam-w310-facade.jpg', alt: english ? 'Fire-protected timber cladding' : 'Protipožarno zaščitena lesena obloga' },
+    [routes.root]: { sectionId: '397fe7b', sourceCardId: 'de285ae', fromWidth: 'elementor-col-50', toWidth: 'elementor-col-33', href: routes.fire, image: '/media/treet-wood-up-paris.jpg', alt: english ? 'Fire-protected timber cladding' : 'Protipožarno zaščitena lesena obloga' },
     [routes.internal]: { sectionId: '4a06ef2', sourceCardId: 'c69237d', fromWidth: 'elementor-col-50', toWidth: 'elementor-col-50', href: routes.internalFire, image: '/wp-content/uploads/2023/04/notranje_povrsine.jpg', alt: english ? 'Fire-protected interior timber surfaces' : 'Protipožarno zaščitene notranje lesene površine' },
     [routes.external]: { sectionId: '4a06ef2', sourceCardId: 'c69237d', fromWidth: 'elementor-col-33', toWidth: 'elementor-col-25', href: routes.externalFire, image: '/media/treet-wood-up-paris.jpg', alt: english ? 'Fire-protected exterior timber at Wood Up in Paris' : 'Protipožarno zaščiten zunanji les na objektu Wood Up v Parizu' },
   };
@@ -421,6 +448,11 @@ export function publicationPage(source, material = 'overview', english = false, 
 
   }
 
+  // Imported Elementor headings occasionally contain stacked <br> tags used as
+  // manual spacers. They break the card rhythm once cards share a common grid.
+  html = html.replace(/(<h([1-6])\b[^>]*class="[^"]*\belementor-heading-title\b[^"]*"[^>]*>)([\s\S]*?)(<\/h\2>)/gi,
+    (match, opening, level, content, closing) => `${opening}${content.replace(/(?:\s*<br\s*\/?\s*>\s*)+/gi, ' ')}${closing}`);
+
   const slRoute = material === 'wood' ? publicationRoutes.wood : material === 'metal' ? publicationRoutes.metal : publicationRoutes.overview;
   const enRoute = material === 'wood' ? publicationRoutes.enWood : material === 'metal' ? publicationRoutes.enMetal : publicationRoutes.enOverview;
   const route = english ? enRoute : slRoute;
@@ -591,6 +623,7 @@ export function customizePage(source, route) {
   const english = route.startsWith('/en/') || croatian;
   let html = fixCategoryOverviewLinks(addReferenceLinks(addPublicationLinks(addAviationLinks(addFireProtectionLinks(source, english), english), route, english), route, english));
   if (route === '/kategorija-izdelka/barve-in-premazi-za-kovino/' || route === '/en/product-category/paints-and-coatings-for-metal/' || route === '/hr/product-category/paints-and-coatings-for-metal/') html = addAviationCategoryCard(html, english, croatian);
+  if ([woodCategoryRoutes.sl.root, woodCategoryRoutes.en.root, woodCategoryRoutes.hr.root].includes(route)) html = addWoodFireCategoryCard(html, route, english, croatian);
   if (route === publicationRoutes.overview || route === publicationRoutes.enOverview) html = publicationPage(html, 'overview', english);
   if (route === referenceRoutes.sl || route === referenceRoutes.en) html = splitReferencePage(html, english);
   html = html.replace('</head>', '<link rel="stylesheet" href="/site-additions.css">\n<link rel="stylesheet" href="/responsive.css">\n</head>');
@@ -600,7 +633,7 @@ export function customizePage(source, route) {
     <div class="doral-certification doral-certification-2022"><img src="/wp-content/uploads/2023/03/aaa_2122.png" width="400" height="123" alt="${croatian ? 'AAA srebrna bonitetna izvrsnost 2022' : english ? 'AAA Silver Creditworthiness 2022' : 'AAA srebrna odličnost 2022'}" loading="lazy"></div>
     <div class="doral-certification doral-certification-2023"><img src="/media/gold-aaa-2023.png" width="200" height="123" alt="${croatian ? 'AAA zlatna bonitetna izvrsnost 2023' : english ? 'AAA Gold Creditworthiness 2023' : 'AAA zlata odličnost 2023'}" loading="lazy"></div>
     <div class="doral-certification doral-certification-2024"><img src="/media/gold-aaa-2024.png" width="200" height="123" alt="${croatian ? 'AAA zlatna bonitetna izvrsnost 2024' : english ? 'AAA Gold Creditworthiness 2024' : 'AAA zlata odličnost 2024'}" loading="lazy"></div>
-    <div class="doral-certification doral-certification-2025"><img src="/media/platinum-aaa-2025.png" width="200" height="123" alt="${croatian ? 'AAA platinasta bonitetna izvrsnost 2025' : english ? 'AAA Platinum Creditworthiness 2025' : 'AAA platinasta odličnost 2025'}" loading="lazy"></div>
+    <div class="doral-certification doral-certification-2025"><img src="/media/platinum-aaa-2025-v2.png" width="1536" height="1024" alt="${croatian ? 'AAA platinasta bonitetna izvrsnost 2025' : english ? 'AAA Platinum Creditworthiness 2025' : 'AAA platinasta odličnost 2025'}" loading="lazy"></div>
   </div>`);
   html = enlargeFooterCertifications(html);
   if (route === '/' || route === '/en/' || route === '/hr/') {
@@ -614,6 +647,7 @@ export function customizePage(source, route) {
     section = section.slice(0, row.closing) + aerospaceCard(english, croatian) + section.slice(row.closing);
     section = section.replace('elementor-element-34074ac', 'elementor-element-34074ac doral-topics-bottom-row');
     html = html.slice(0, range.start) + section + html.slice(range.end);
+    html = html.replace('</body>', '<script src="/home-metal-carousel.js" defer></script>\n</body>');
   }
   if (route === '/kontakt/' || route === '/en/contact/' || route === '/hr/contact/') {
     let cards = contactCards;

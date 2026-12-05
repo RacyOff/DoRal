@@ -21,7 +21,7 @@ export function getStaticPaths() {
       },
     }));
   const croatian = (manifest.pages as MirroredPage[])
-    .filter((page) => page.route.startsWith('/en/'))
+    .filter((page) => page.route.startsWith('/en/') && page.route !== '/en/brochures-and-flyers/')
     .map((page) => ({
       params: {
         slug: page.route.replace(/^\/en\//, 'hr/').replace(/\/$/, ''),
