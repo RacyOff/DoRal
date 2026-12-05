@@ -105,14 +105,40 @@ html[lang^="hr"] body.home .elementor .elementor-element.elementor-element-9f0f5
 .doral-fire-overview .elementor-image img { width: 100%; aspect-ratio: 520 / 350; object-fit: cover; }
 .doral-fire-product-card, .doral-fire-product-card *, .doral-norflam-page, .doral-norflam-page * { box-sizing: border-box; }
 .doral-fire-products__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 36px; }
-.doral-fire-product-card { display: flex; flex-direction: column; min-width: 0; }
-.doral-fire-product-card h2 { margin: 0 0 14px; color: #041c2c; font-size: 20px; line-height: 1.45; }
+.doral-fire-product-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title title'
+    'summary action';
+  align-items: center;
+  gap: 14px 22px;
+  min-width: 0;
+  padding: 25px 26px;
+  background: #fff;
+  border: 1px solid #dce3e7;
+  box-shadow: 0 8px 24px rgba(0, 43, 69, .08);
+}
+.doral-fire-product-card h2 { grid-area: title; min-height: 2.9em; margin: 0; color: #041c2c; font-size: 20px; line-height: 1.45; overflow-wrap: anywhere; }
 .doral-fire-product-card h2 a { color: inherit; }
 .doral-fire-product-card h2 a:hover, .doral-fire-product-card h2 a:focus-visible { color: #f53343; }
-.doral-fire-product-card p { margin: 0 0 22px; color: #65727a; font-size: 15px; line-height: 1.65; }
-.doral-fire-product-card__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding: 0 0 10px; color: #041c2c; border-bottom: 1px solid #60717b; font-size: 13px; font-weight: 500; line-height: 32px; }
-.doral-fire-product-card__link svg { flex: 0 0 13px; width: 13px; height: 13px; fill: none; stroke: currentColor; }
-.doral-fire-product-card__link:hover, .doral-fire-product-card__link:focus-visible { color: #f53343; border-color: #f53343; }
+.doral-fire-product-card p { grid-area: summary; margin: 0; color: #65727a; font-size: 15px; line-height: 1.65; }
+.doral-fire-product-card__link { display: inline-flex; grid-area: action; align-items: center; justify-content: center; gap: 10px; justify-self: end; min-height: 40px; padding: 10px 14px; color: #fff; background: #041c2c; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.doral-fire-product-card__link svg { flex: 0 0 10px; width: 10px; height: 10px; fill: none; stroke: currentColor; }
+.doral-fire-product-card__link:hover, .doral-fire-product-card__link:focus-visible { color: #fff; background: #f53343; }
+
+/* Centre incomplete rows of category cards on every intermediate product page.
+   Elementor keeps empty placeholder columns in the markup, so remove those
+   before centring the remaining cards. This shared archive structure is used
+   by the Slovenian, English and Croatian routes. */
+@media (min-width: 992px) {
+  body.tax-product_cat .elementor-location-archive.product .elementor-inner-section:has(.elementor-widget-image):has(.elementor-widget-heading) > .elementor-container > .elementor-row {
+    justify-content: center;
+  }
+  body.tax-product_cat .elementor-location-archive.product .elementor-inner-section:has(.elementor-widget-image):has(.elementor-widget-heading) > .elementor-container > .elementor-row > .elementor-inner-column:not(:has(.elementor-widget)) {
+    display: none;
+  }
+}
 
 /* Use the fire-protection material-card styling for every product category. */
 body.tax-product_cat .elementor-widget-loop-grid .elementor-loop-container {
@@ -575,8 +601,8 @@ body.single-product .elementor-location-single .elementor-column:nth-child(2) > 
 .doral-fire-protection-product-list { margin-top: 45px; padding-top: 40px; border-top: 1px solid #dce3e7; }
 .doral-fire-protection-product-list > h2 { margin-bottom: 28px; }
 .doral-fire-protection-brand-link { margin-top: 36px; }
-.doral-fire-protection-body .doral-fire-product-card h2 { margin: 0 0 14px; font-size: 20px; line-height: 1.45; }
-.doral-fire-protection-body .doral-fire-product-card p { margin: 0 0 22px; color: #65727a; font-size: 15px; line-height: 1.65; }
+.doral-fire-protection-body .doral-fire-product-card h2 { margin: 0; font-size: 20px; line-height: 1.45; }
+.doral-fire-protection-body .doral-fire-product-card p { margin: 0; color: #65727a; font-size: 15px; line-height: 1.65; }
 .doral-fire-protection-body li::before { content: '›'; position: absolute; top: 0; left: 0; font-size: 24px; }
 @media (max-width: 1439px) {
   .doral-fire-protection-body { margin-left: 40px; margin-right: 40px; }
@@ -856,6 +882,8 @@ body.single-product .elementor-location-single .elementor-column:nth-child(2) > 
   }
   body.tax-product_cat .elementor-widget-loop-grid .e-loop-item .elementor-element-332e560 { padding: 22px 20px; gap: 12px 16px; }
   body.tax-product_cat .elementor-widget-loop-grid .e-loop-item h2.product_title { min-height: 0; }
+  .doral-fire-product-card { gap: 12px 16px; padding: 22px 20px; }
+  .doral-fire-product-card h2 { min-height: 0; }
   .doral-publication-overview { width: calc(100% - 40px); margin: 45px 20px 70px; }
   .doral-publication-overview__grid { grid-template-columns: 1fr; gap: 24px; }
   .doral-publication-overview__image img { height: 230px; }

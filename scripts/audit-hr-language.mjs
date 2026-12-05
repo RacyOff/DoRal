@@ -6,6 +6,10 @@ const root = path.join(process.cwd(), 'dist', 'hr');
 const ignoredParents = /^(?:script|style|svg|path|noscript|template)$/i;
 const english = /\b(?:the|and|for|with|from|this|that|your|our|you|are|was|were|will|can|has|have|into|according|choose|range|includes|suitable|application|products?|details?|coatings?|wood|metal|fire|protection|interior|exterior|water|based|colour|color|download|brochures?|flyers?|technical|surface|transparent|performance|previous|next|close|settings|cookies?|privacy|strictly|necessary|enable|disable|search|view|more|contact|home|about|description|category|categories|packaging|packing|gloss|weight|resistant|resistance|available|recommended|designed|provides|used|using|use|manufacturer|high|low|very|all|official|website|main|features?|primer|topcoat|finish|finishing|base|coat|one-component|two-component|single|solvent|epoxy|polyurethane|acrylic|alkyd|zinc|steel|tanks?|pipes?|corrosion|maintenance|construction|thinner|hardener|drying|hours?|minutes?|spray|dipping|sanding|coverage|consumption|mixing|ratio|parts?|approx|satin|semi-gloss|matt|white|black|clear|natural|doors?|windows?|furniture|system)\b/i;
 const slovenian = /\b(?:les|kovino|barve|izdelek|izdelki|notranji|zunanji|povpraĹˇevanje|poĹˇlji|veÄŤ|poglej|sploĹˇni|skladiĹˇÄŤe|drobtinice|domov|letalski|zaĹˇÄŤita|povrĹˇin)\b/i;
+// Frequent short leftovers that the broad word list used to miss. Keep this
+// separate so the production audit remains readable and easy to extend.
+const highConfidenceEnglish = /\b(?:airport|applications?|approved|charging|cleaning|creative|default|engineering|excellent|extremely|filling|fullscreen|good|grinding|machinery|operator|player|posts?|retention|showing|sorting|story|toggle|transportation|ventilation|zoom)\b/i;
+const highConfidenceSlovenian = /\b(?:apartmaji|čas|hiše|letališče|mešanja|odprte|orgle|pošljite|povpraševanje|razmerje|sporočilo|spletna)\b/i;
 const allowed = [
   /^DO-RAL(?: d\.o\.o\.)?$/i, /^Facebook$/i, /^FP Marketing Agency$/i, /^FROSIO(?: Level 3)?$/i,
   /^Inter[A-Z\d-]+$/, /^Soft matt$/i, /^Stylewood$/i,
@@ -75,7 +79,7 @@ for (const file of await htmlFiles(root)) {
 }
 
 const suspects = [...occurrences]
-  .filter(([value]) => (english.test(value) || slovenian.test(value)) && !allowed.some((pattern) => pattern.test(value)))
+  .filter(([value]) => (english.test(value) || slovenian.test(value) || highConfidenceEnglish.test(value) || highConfidenceSlovenian.test(value)) && !allowed.some((pattern) => pattern.test(value)))
   .sort(([a], [b]) => a.localeCompare(b, 'en'));
 
 const offsetIndex = process.argv.indexOf('--offset');
