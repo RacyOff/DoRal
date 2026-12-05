@@ -362,6 +362,18 @@ function absolute(pathname) {
   return `${ORIGIN}${pathname}`;
 }
 
+function localizeLegacySharedLinks(html, language) {
+  if (language === 'sl') return html;
+  const prefix = language === 'hr' ? '/hr' : '/en';
+  html = html
+    .replaceAll('href="/#premazi"', `href="${prefix}/#premazi"`)
+    .replaceAll('href="/brosure-in-letaki/"', `href="${prefix}/brochures-and-flyers/"`)
+    .replaceAll('href="/reference/"', `href="${prefix}/references/"`)
+    .replaceAll('href="/izdelek/puridur-saphir-33560/"', `href="${prefix}/product/puridur-saphir-33560/"`)
+    .replaceAll('href="/izdelek/pullex-silverwood/"', `href="${prefix}/product/pullex-silverwood/"`);
+  return html;
+}
+
 function seoDescription(language) {
   if (language === 'hr') return 'Profesionalne boje i premazi za drvo i metal. Stručno savjetovanje, tehnička podrška i pouzdana rješenja tvrtke DO-RAL.';
   if (language === 'en') return 'Professional paints and coatings for wood and metal, backed by expert advice, technical support and reliable solutions from DO-RAL.';
@@ -381,6 +393,7 @@ export function enhanceInternationalPage(source, route, { croatian = false } = {
   const paths = languagePaths(source, route);
   const language = croatian ? 'hr' : route.startsWith('/en/') ? 'en' : 'sl';
   let html = removeLegacyLanguageSelectors(croatian ? translateCroatian(source) : source);
+  html = localizeLegacySharedLinks(html, language);
   const canonicalPath = language === 'hr' ? paths.hr : language === 'en' ? paths.en : paths.sl;
   const alternates = `<link rel="canonical" href="${absolute(canonicalPath)}">
 <link rel="alternate" hreflang="sl" href="${absolute(paths.sl)}">

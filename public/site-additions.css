@@ -81,11 +81,19 @@ body.home [id^="rev_slider_"][id$="_wrapper"] .rev-slidebg[src*="home-video-post
 .elementor .elementor-element.elementor-element-9f0f5f3 .special-text,
 .elementor .elementor-element.elementor-element-5c39e32 .special-text { font-family: "Nunito Sans", Arial, Helvetica, sans-serif; font-weight: 700; }
 .elementor .elementor-element.elementor-element-9f0f5f3 .special-text { font-size: clamp(64px, 17vw, 300px); line-height: 1.1; letter-spacing: -0.04em; }
+html[lang^="hr"] body.home .elementor .elementor-element.elementor-element-9f0f5f3 .special-text {
+  max-width: 100%;
+  font-size: clamp(38px, 13.5vw, 230px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
 .elementor .elementor-element.elementor-element-9f0f5f3 .special-text-effect-stroke,
 .elementor .elementor-element.elementor-element-5c39e32 .special-text-effect-stroke { opacity: 0.75; -webkit-text-stroke: 2px #c92332; }
 @media (min-width: 992px) {
   .elementor .elementor-section.doral-topics-bottom-row > .elementor-container > .elementor-row > .elementor-column { width: 25%; }
 }
+.elementor-location-header .sub-menu.doral-submenu-open { display: block !important; }
 .doral-aerospace-column > .elementor-element-populated { margin-bottom: 25px; }
 .doral-topics-bottom-row .doral-aerospace-column > .elementor-element-populated > .elementor-widget-wrap { padding: 15px; }
 .doral-aerospace-card { width: 100%; }

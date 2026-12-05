@@ -4,6 +4,7 @@
   "description": "Pixel-faithful Astro clone of the public doral.si frontend.",
   "main": "index.js",
   "scripts": {
+    "start": "npm run build && astro preview --force",
     "dev": "astro dev",
     "build": "node scripts/build-search-index.mjs && astro build",
     "preview": "astro preview",
