@@ -303,6 +303,24 @@ export const hrTranslations = new Map([
   ['Self-polymerising copolymer', 'Samopolimerizirajući kopolimer'],
   ['Year of manufacture', 'Godina proizvodnje'],
   ['Year of manufacture:', 'Godina proizvodnje:'],
+  ['Year completed', 'Godina završetka'],
+  ['Year completed:', 'Godina završetka:'],
+  ['Project', 'Projekt'],
+  ['Project:', 'Projekt:'],
+  ['Location', 'Lokacija'],
+  ['Location:', 'Lokacija:'],
+  ['Send an inquiry', 'Pošaljite upit'],
+  ['Your message:', 'Vaša poruka:'],
+  ['Katowice Organ', 'Orgulje Katowice'],
+  ['Lignovit and Aquawood coatings', 'Premazi Lignovit i Aquawood'],
+  ['DO-RAL © 2026. All rights reserved.', 'DO-RAL © 2026. Sva prava pridržana.'],
+  ['Search...', 'Pretraži...'],
+  ['Open Houses', 'Otvorene kuće'],
+  ['Open House Slovenia', 'Otvorene kuće Slovenije'],
+  ['Pot life', 'Vrijeme uporabe smjese'],
+  ['Thinner', 'Razrjeđivač'],
+  ['Your first and last name', 'Ime i prezime'],
+  ['Gužič–Trplan Architects website', 'Web-stranica arhitekata Gužič – Trplan'],
   ['Jože Pučnik Airport', 'Zračna luka Jože Pučnik'],
   ['Organs Katowice – Opus 400', 'Orgulje Katowice – Opus 400'],
   ['Ventilation systems', 'Ventilacijski sustavi'],
@@ -457,6 +475,46 @@ export function translateValue(value) {
   return translated;
 }
 
+const englishLeftoverTranslations = new Map([
+  ['Letališče Jožeta Pučnika', 'Jože Pučnik Airport'],
+  ['Okna Lesko', 'Lesko Windows'],
+  ['Orgle Katowice', 'Katowice Organ'],
+  ['Pošljite povpraševanje', 'Send an inquiry'],
+  ['Vaše sporočilo:', 'Your message:'],
+  ['premazi Lignovit in Aquawood', 'Lignovit and Aquawood coatings'],
+  ['Ventilacijski sistemi', 'Ventilation systems'],
+  ['Čas sušenja', 'Drying time'],
+  ['Išči...', 'Search...'],
+  ['Odprte hiše Slovenije', 'Open House Slovenia'],
+  ['Odprte hiše', 'Open Houses'],
+  ['Odprti čas mešanice', 'Pot life'],
+  ['Razmerje mešanja', 'Mixing ratio'],
+  ['Razredčilo', 'Thinner'],
+  ['Spletna stran Gužič – Trplan Arhitekti', 'Gužič–Trplan Architects website'],
+  ['Vaš email naslov', 'Your email address'],
+  ['Vaše ime in priimek', 'Your first and last name'],
+]);
+
+const slovenianLeftoverTranslations = new Map([
+  ['Close GDPR Cookie Settings', 'Zapri nastavitve piškotkov'],
+  ['Products search', 'Iskanje izdelkov'],
+  ['Search', 'Iskanje'],
+  ['Previous', 'Nazaj'],
+  ['Next', 'Naprej'],
+  ['olje verzije SQ: je pripravljeno za brizganje, zato je idealna rešitev za industrijsko proizvodnjo oken Wood / ALU', 'olje različice SQ: je pripravljeno za brizganje, zato je idealna rešitev za industrijsko proizvodnjo leseno-aluminijastih oken'],
+  ['Transparentni premaz za wood – alu okna', 'Transparentni premaz za leseno-aluminijasta okna'],
+]);
+
+function translateEnglishLeftovers(html) {
+  for (const [from, to] of englishLeftoverTranslations) html = html.replaceAll(from, to);
+  return html;
+}
+
+function translateSlovenianLeftovers(html) {
+  for (const [from, to] of slovenianLeftoverTranslations) html = html.replaceAll(from, to);
+  return html;
+}
+
 function translateCroatian(html) {
   html = html.replace(/<html\b([^>]*)\blang=["'][^"']+["']([^>]*)>/i, '<html$1lang="hr-HR"$2>');
   html = html.replaceAll('/en/', '/hr/').replaceAll('\\/en\\/', '\\/hr\\/');
@@ -550,7 +608,8 @@ function languageSwitcher(paths, current) {
 export function enhanceInternationalPage(source, route, { croatian = false } = {}) {
   const paths = languagePaths(source, route);
   const language = croatian ? 'hr' : route.startsWith('/en/') ? 'en' : 'sl';
-  let html = removeLegacyLanguageSelectors(croatian ? translateCroatian(source) : source);
+  const internationalSource = language === 'sl' ? translateSlovenianLeftovers(source) : translateEnglishLeftovers(source);
+  let html = removeLegacyLanguageSelectors(croatian ? translateCroatian(internationalSource) : internationalSource);
   html = localizeLegacySharedLinks(html, language);
   const canonicalPath = language === 'hr' ? paths.hr : language === 'en' ? paths.en : paths.sl;
   const alternates = `<link rel="canonical" href="${absolute(canonicalPath)}">

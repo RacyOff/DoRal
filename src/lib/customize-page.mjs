@@ -330,7 +330,7 @@ function splitReferencePage(html, english, croatian = false) {
   const copy = rakicanReference.copy[language];
   const referenceRoute = rakicanReference.routes[language];
   const newCard = items[0]
-    .replace('class="elementor elementor-17492', 'class="elementor elementor-17492 doral-rakican-reference-card')
+    .replace(/class="([^"]*\be-loop-item\b[^"]*)"/, 'class="$1 doral-rakican-reference-card"')
     .replace(/href="\/(?:en\/)?portfolio\/[^\"]+\//g, `href="${referenceRoute}`)
     .replace(/<img\b[^>]*>/i, `<img decoding="async" width="960" height="720" src="${rakicanReference.image}" alt="${copy.alt}" loading="lazy">`)
     .replace(/(<h3\b[^>]*>\s*<a\b[^>]*>)[\s\S]*?(<\/a>\s*<\/h3>)/i, `$1${copy.title}$2`)
@@ -378,6 +378,111 @@ function rakicanReferencePage(html, route) {
   html = html.replace(/<link\b[^>]*(?:\brel="canonical"|\bhreflang=)[^>]*>\s*/gi, '');
   html = html.replace('</head>', `<link rel="alternate" hreflang="sl" href="${rakicanReference.routes.sl}"><link rel="alternate" hreflang="en" href="${rakicanReference.routes.en}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: copy.title, description: copy.description, image: rakicanReference.image, locationCreated: copy.locationValue, dateCreated: '2026', about: { '@type': 'Product', name: 'NORFLAM® W310 NT Deco', url: productRoute } })}</script></head>`);
   return html;
+}
+
+function isReferenceDetailRoute(route) {
+  return /^\/(?:en\/|hr\/)?portfolio\/[^/]+\/$/.test(route);
+}
+
+function referenceGalleryControls(language) {
+  const labels = language === 'en'
+    ? { previous: 'Previous image', next: 'Next image', gallery: 'Project gallery' }
+    : language === 'hr'
+      ? { previous: 'Prethodna slika', next: 'Sljedeća slika', gallery: 'Galerija projekta' }
+      : { previous: 'Prejšnja slika', next: 'Naslednja slika', gallery: 'Galerija projekta' };
+  return { ...labels, html: `<div class="doral-reference-gallery__toolbar"><h2 class="doral-reference-gallery__label">${labels.gallery}</h2><span class="doral-reference-gallery__counter" data-reference-gallery-status aria-live="polite"></span><button type="button" class="doral-reference-gallery__button" data-reference-gallery-previous aria-label="${labels.previous}"><span aria-hidden="true">&#8249;</span></button><button type="button" class="doral-reference-gallery__button" data-reference-gallery-next aria-label="${labels.next}"><span aria-hidden="true">&#8250;</span></button></div>` };
+}
+
+function transformReferenceGalleries(detail, language) {
+  const galleryPattern = /<(div)\b[^>]*class="[^"]*\belementor-widget-gallery\b[^"]*"[^>]*>/i;
+  if (!galleryPattern.test(detail)) return detail;
+  const galleryRange = elementRange(detail, galleryPattern);
+  const galleryWidget = detail.slice(galleryRange.start, galleryRange.end);
+  const galleryItems = Array.from(galleryWidget.matchAll(/<a\b[^>]*class="[^"]*\be-gallery-item\b[^"]*"[^>]*>[\s\S]*?<\/a>/gi));
+  if (!galleryItems.length) return detail;
+
+  const beforeGallery = detail.slice(0, galleryRange.start);
+  const imageWidgetPattern = /<(div)\b[^>]*class="[^"]*\belementor-widget-image\b[^"]*"[^>]*>/gi;
+  const imageWidgets = Array.from(beforeGallery.matchAll(imageWidgetPattern));
+  const precedingImage = imageWidgets.at(-1);
+  let imageStart;
+  let imageRange;
+  if (precedingImage) {
+    imageStart = precedingImage.index;
+    imageRange = elementRange(detail.slice(imageStart), /<(div)\b[^>]*class="[^"]*\belementor-widget-image\b[^"]*"[^>]*>/i);
+  } else {
+    const afterGallery = detail.slice(galleryRange.end);
+    const followingImage = /<(div)\b[^>]*class="[^"]*\belementor-widget-image\b[^"]*"[^>]*>/i.exec(afterGallery);
+    if (!followingImage) return detail;
+    imageStart = galleryRange.end + followingImage.index;
+    imageRange = elementRange(detail.slice(imageStart), /<(div)\b[^>]*class="[^"]*\belementor-widget-image\b[^"]*"[^>]*>/i);
+  }
+  const imageEnd = imageStart + imageRange.end;
+  const imageWidget = detail.slice(imageStart, imageEnd);
+  const mainImageTag = imageWidget.match(/<img\b[^>]*>/i)?.[0];
+  const mainSource = mainImageTag?.match(/\bsrc="([^"]+)"/i)?.[1];
+  if (!mainSource) return detail;
+
+  const projectTitle = detail.match(/<h2\b[^>]*class="[^"]*elementor-heading-title[^"]*"[^>]*>([\s\S]*?)<\/h2>/i)?.[1].replace(/<[^>]+>/g, '').trim() || '';
+  const fallbackAlt = projectTitle || (language === 'en' ? 'Project image' : language === 'hr' ? 'Fotografija projekta' : 'Fotografija projekta');
+  const mainAlt = mainImageTag.match(/\balt="([^"]*)"/i)?.[1] || fallbackAlt;
+  const mainWidth = mainImageTag.match(/\bwidth="(\d+)"/i)?.[1];
+  const mainHeight = mainImageTag.match(/\bheight="(\d+)"/i)?.[1];
+  const images = [{ src: mainSource, alt: mainAlt, width: mainWidth, height: mainHeight }];
+
+  for (const match of galleryItems) {
+    const item = match[0];
+    const src = item.match(/\bhref="([^"]+)"/i)?.[1] || item.match(/\bdata-thumbnail="([^"]+)"/i)?.[1];
+    if (!src || images.some(image => image.src === src)) continue;
+    images.push({
+      src,
+      alt: item.match(/\bdata-elementor-lightbox-title="([^"]*)"/i)?.[1] || fallbackAlt,
+      width: item.match(/\bdata-width="(\d+)"/i)?.[1],
+      height: item.match(/\bdata-height="(\d+)"/i)?.[1],
+    });
+  }
+  if (images.length < 2) return detail;
+
+  const controls = referenceGalleryControls(language);
+  const slides = images.map((image, index) => `<figure class="doral-reference-gallery__slide" data-reference-gallery-slide${index ? ' hidden' : ''} aria-label="${index + 1} / ${images.length}"><img src="${image.src}"${image.width ? ` width="${image.width}"` : ''}${image.height ? ` height="${image.height}"` : ''} alt="${image.alt}" loading="${index ? 'lazy' : 'eager'}" decoding="async"></figure>`).join('');
+  const gallery = `<section class="doral-reference-gallery" data-reference-gallery role="region" aria-label="${controls.gallery}">${controls.html}<div class="doral-reference-gallery__viewport" data-reference-gallery-viewport tabindex="0">${slides}</div></section>`;
+  const replacementStart = Math.min(imageStart, galleryRange.start);
+  const replacementEnd = Math.max(imageEnd, galleryRange.end);
+  return detail.slice(0, replacementStart) + gallery + detail.slice(replacementEnd);
+}
+
+function transformReferenceFacts(detail) {
+  return detail.replace(/(<div class="elementor-text-editor elementor-clearfix">)([\s\S]*?)(<\/div>)/gi, (whole, opening, content, closing) => {
+    const factPattern = /<p\b[^>]*>\s*<strong\b[^>]*>([\s\S]*?)<\/strong>\s*:?[\s\u00a0]*([\s\S]*?)<\/p>/gi;
+    const rows = [];
+    const marker = '<!--doral-reference-facts-->';
+    let marked = false;
+    const remaining = content.replace(factPattern, (paragraph, label, value) => {
+      rows.push(`<div><dt>${label.trim().replace(/:\s*$/, '')}</dt><dd>${value.trim().replace(/^:\s*/, '')}</dd></div>`);
+      if (marked) return '';
+      marked = true;
+      return marker;
+    });
+    if (rows.length < 2) return whole;
+    const facts = `<dl class="doral-reference-facts">${rows.join('')}</dl>`;
+    return opening + remaining.replace(marker, facts) + closing;
+  });
+}
+
+function styleReferenceDetailPage(html, route) {
+  if (!isReferenceDetailRoute(route)) return html;
+  const language = route.startsWith('/hr/') ? 'hr' : route.startsWith('/en/') ? 'en' : 'sl';
+  html = html.replace(/<body\b([^>]*)>/i, (body, attributes) => attributes.includes('class="')
+    ? body.replace(/class="([^"]*)"/, 'class="$1 doral-reference-page"')
+    : `<body${attributes} class="doral-reference-page">`);
+  html = html.replace('</body>', '<script src="/reference-gallery.js" defer></script>\n</body>');
+  const singlePostPattern = /<(div)\b[^>]*\bdata-elementor-type="single-post"[^>]*>/i;
+  if (!singlePostPattern.test(html)) return html;
+  const range = elementRange(html, singlePostPattern);
+  let detail = html.slice(range.start, range.end);
+  detail = transformReferenceFacts(detail);
+  detail = transformReferenceGalleries(detail, language);
+  return html.slice(0, range.start) + detail + html.slice(range.end);
 }
 
 const publicationSectionIds = {
@@ -745,6 +850,7 @@ export function customizePage(source, route) {
   html = enlargeFooterCertifications(html);
   html = updateFooter(html);
   html = rakicanReferencePage(html, route);
+  html = styleReferenceDetailPage(html, route);
   if (route === '/' || route === '/en/' || route === '/hr/') {
     html = updateHomeVideo(html);
     html = updateHomeStatistics(html, english);
