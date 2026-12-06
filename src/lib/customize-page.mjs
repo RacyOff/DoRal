@@ -593,6 +593,12 @@ function enlargeFooterCertifications(html) {
   return html.slice(0, row.end) + content + html.slice(row.end);
 }
 
+function updateFooter(html) {
+  html = html.replace(/DO-RAL © \d{4}/g, 'DO-RAL © 2026');
+  const sparkContainer = /<(div)\b[^>]*\bdata-id="843555b"[^>]*>/i;
+  return sparkContainer.test(html) ? replaceElement(html, sparkContainer, '') : html;
+}
+
 function updateHomeStatistics(html, english) {
   const statistics = [
     ['e6a3745', 1000, english ? 'Completed<br />projects' : 'Dokončanih<br />projektov'],
@@ -649,6 +655,7 @@ export function customizePage(source, route) {
     <div class="doral-certification doral-certification-2025"><img src="/media/platinum-aaa-2025-v2.png" width="1536" height="1024" alt="${croatian ? 'AAA platinasta bonitetna izvrsnost 2025' : english ? 'AAA Platinum Creditworthiness 2025' : 'AAA platinasta odličnost 2025'}" loading="lazy"></div>
   </div>`);
   html = enlargeFooterCertifications(html);
+  html = updateFooter(html);
   if (route === '/' || route === '/en/' || route === '/hr/') {
     html = updateHomeVideo(html);
     html = updateHomeStatistics(html, english);
@@ -661,6 +668,7 @@ export function customizePage(source, route) {
     section = section.replace('elementor-element-34074ac', 'elementor-element-34074ac doral-topics-bottom-row');
     html = html.slice(0, range.start) + section + html.slice(range.end);
     html = html.replace('</body>', '<script src="/home-metal-carousel.js" defer></script>\n</body>');
+    html = html.replace('</body>', '<script src="/home-partners-carousel.js" defer></script>\n</body>');
   }
   if (route === '/kontakt/' || route === '/en/contact/' || route === '/hr/contact/') {
     let cards = contactCards;

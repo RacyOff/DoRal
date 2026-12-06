@@ -104,3 +104,39 @@
   .doral-hitri-kontakt a { display: inline-flex; align-items: center; min-height: 44px; }
   .elementor-widget-industrium_step_carousel .owl-nav button { min-width: 44px; min-height: 44px; }
 }
+
+/* Home partner carousel: keep the controls visible and easy to tap on phones. */
+@media (max-width: 767px) {
+  .elementor-element-8b5be4d .steps-slider.owl-carousel {
+    padding-bottom: 64px;
+  }
+  .elementor-element-8b5be4d .steps-slider.owl-carousel .owl-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    height: 48px;
+    top: auto;
+    right: 0 !important;
+    bottom: 0;
+    left: 0 !important;
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+  }
+  .elementor-element-8b5be4d .steps-slider.owl-carousel .owl-nav [class*="owl-"] {
+    position: static;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+    color: #041c2c;
+    background: #fff;
+    border-color: #041c2c;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  .elementor-element-8b5be4d .steps-slider.owl-carousel .owl-nav [class*="owl-"]:focus-visible {
+    outline: 3px solid #f5d500;
+    outline-offset: 3px;
+  }
+}
