@@ -209,6 +209,50 @@ const referenceRoutes = {
   hr: '/hr/references/',
 };
 
+const rakicanReference = {
+  image: '/media/references/sportna-dvorana-rakican.jpg',
+  routes: {
+    sl: '/portfolio/sportna-dvorana-rakican/',
+    en: '/en/portfolio/rakican-sports-hall/',
+    hr: '/hr/portfolio/rakican-sports-hall/',
+  },
+  productRoutes: {
+    sl: '/izdelek/norflam-w310-nt-deco/',
+    en: '/en/product/norflam-w310-nt-deco/',
+    hr: '/hr/product/norflam-w310-nt-deco/',
+  },
+  copy: {
+    sl: {
+      title: 'Športna dvorana Rakičan',
+      eyebrow: 'Reference – les',
+      description: 'Nova športna dvorana v Rakičanu pri Murski Soboti ima leseno fasadno oblogo, zaščiteno s protipožarnim premazom NORFLAM® W310 NT Deco.',
+      material: 'Uporabljen material', project: 'Projekt', location: 'Lokacija', year: 'Leto izvedbe', photo: 'Fotografija',
+      locationValue: 'Rakičan, Murska Sobota', product: 'Poglej izdelek', back: 'Nazaj na reference', more: 'Poglej več',
+      alt: 'Nova športna dvorana Rakičan z leseno fasado, zaščiteno s premazom NORFLAM W310 NT Deco',
+    },
+    en: {
+      title: 'Rakičan Sports Hall',
+      eyebrow: 'References – wood',
+      description: 'The new sports hall in Rakičan near Murska Sobota features timber facade cladding protected with the NORFLAM® W310 NT Deco fire-retardant coating.',
+      material: 'Material used', project: 'Project', location: 'Location', year: 'Year completed', photo: 'Photo',
+      locationValue: 'Rakičan, Murska Sobota', product: 'View product', back: 'Back to references', more: 'View more',
+      alt: 'New Rakičan Sports Hall with timber facade protected by NORFLAM W310 NT Deco',
+    },
+    hr: {
+      title: 'Sportska dvorana Rakičan',
+      eyebrow: 'Reference – drvo',
+      description: 'Nova sportska dvorana u Rakičanu kod Murske Sobote ima drvenu fasadnu oblogu zaštićenu protupožarnim premazom NORFLAM® W310 NT Deco.',
+      material: 'Upotrijebljeni materijal', project: 'Projekt', location: 'Lokacija', year: 'Godina izvedbe', photo: 'Fotografija',
+      locationValue: 'Rakičan, Murska Sobota', product: 'Pogledajte proizvod', back: 'Natrag na reference', more: 'Saznajte više',
+      alt: 'Nova sportska dvorana Rakičan s drvenom fasadom zaštićenom premazom NORFLAM W310 NT Deco',
+    },
+  },
+};
+
+function referenceLanguage(route, english, croatian) {
+  return croatian || route.startsWith('/hr/') ? 'hr' : english || route.startsWith('/en/') ? 'en' : 'sl';
+}
+
 function addReferenceLinks(html, route, english, croatian = false) {
   // Croatian pages are rendered from the English mirror, so match the English
   // source URL but emit the final Croatian destination and labels.
@@ -225,7 +269,7 @@ function addReferenceLinks(html, route, english, croatian = false) {
     : english
       ? { wood: 'wood', metal: 'metal' }
       : { wood: 'les', metal: 'kovina' };
-  const isReferencePage = route === referenceRoute;
+  const isReferencePage = route === referenceRoute || Object.values(rakicanReference.routes).includes(route);
   const menu = (tabindex) => `<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children ${menuId} doral-references-menu${isReferencePage ? ' current-menu-ancestor current-menu-parent' : ''}"><a href="${referenceRoute}" class="elementor-item${isReferencePage ? ' elementor-item-active' : ''}"${tabindex}>${labels.root}</a>
 <ul class="sub-menu elementor-nav-menu--dropdown">
   <li class="menu-item menu-item-type-custom"><a href="${referenceRoute}#${anchors.wood}" class="elementor-sub-item"${tabindex}>${labels.wood}</a></li>
@@ -282,6 +326,17 @@ function splitReferencePage(html, english, croatian = false) {
     (slug && woodReferenceSlugs.has(slug) ? wood : metal).push(item);
   }
 
+  const language = referenceLanguage('', english, croatian);
+  const copy = rakicanReference.copy[language];
+  const referenceRoute = rakicanReference.routes[language];
+  const newCard = items[0]
+    .replace('class="elementor elementor-17492', 'class="elementor elementor-17492 doral-rakican-reference-card')
+    .replace(/href="\/(?:en\/)?portfolio\/[^\"]+\//g, `href="${referenceRoute}`)
+    .replace(/<img\b[^>]*>/i, `<img decoding="async" width="960" height="720" src="${rakicanReference.image}" alt="${copy.alt}" loading="lazy">`)
+    .replace(/(<h3\b[^>]*>\s*<a\b[^>]*>)[\s\S]*?(<\/a>\s*<\/h3>)/i, `$1${copy.title}$2`)
+    .replace(/(<span class="elementor-button-text">)[\s\S]*?(<\/span>)/i, `$1${copy.more}$2`);
+  wood.unshift(newCard);
+
   const ids = croatian ? { wood: 'drvo', metal: 'metal' } : english ? { wood: 'wood', metal: 'metal' } : { wood: 'les', metal: 'kovina' };
   const labels = croatian ? { wood: 'Drvo', metal: 'Metal' } : english ? { wood: 'Wood', metal: 'Metal' } : { wood: 'Les', metal: 'Kovina' };
   const section = (id, label, cards) => `<section id="${id}" class="doral-reference-section" aria-labelledby="${id}-title">
@@ -290,6 +345,39 @@ function splitReferencePage(html, english, croatian = false) {
   </section>`;
   const replacement = `<div class="elementor-loop-container doral-reference-groups">${style}${section(ids.wood, labels.wood, wood)}${section(ids.metal, labels.metal, metal)}</div>`;
   return html.slice(0, loopRange.start) + replacement + html.slice(loopRange.end);
+}
+
+function rakicanReferencePage(html, route) {
+  const language = route.startsWith('/hr/') ? 'hr' : route.startsWith('/en/') ? 'en' : 'sl';
+  if (route !== rakicanReference.routes[language]) return html;
+  const copy = rakicanReference.copy[language];
+  const referencesRoute = referenceRoutes[language];
+  const productRoute = rakicanReference.productRoutes[language];
+  const content = `<main class="doral-reference-detail">
+    <nav class="doral-reference-detail__breadcrumb" aria-label="${language === 'en' ? 'Breadcrumb' : language === 'hr' ? 'Navigacija' : 'Drobtinice'}"><a href="${referencesRoute}">${language === 'en' ? 'References' : 'Reference'}</a><span aria-hidden="true">/</span><span aria-current="page">${copy.title}</span></nav>
+    <header class="doral-reference-detail__header"><p>${copy.eyebrow}</p><h1>${copy.title}</h1></header>
+    <div class="doral-reference-detail__layout">
+      <figure class="doral-reference-detail__image"><img src="${rakicanReference.image}" width="960" height="720" alt="${copy.alt}"><figcaption>${copy.photo}: Pomurec.com</figcaption></figure>
+      <section class="doral-reference-detail__content" aria-label="${copy.title}"><p class="doral-reference-detail__lead">${copy.description}</p><dl>
+        <div><dt>${copy.material}</dt><dd><a href="${productRoute}">NORFLAM® W310 NT Deco</a></dd></div>
+        <div><dt>${copy.project}</dt><dd>${copy.title}</dd></div>
+        <div><dt>${copy.location}</dt><dd>${copy.locationValue}</dd></div>
+        <div><dt>${copy.year}</dt><dd>2026</dd></div>
+      </dl><div class="doral-reference-detail__actions"><a class="doral-norflam-button" href="${productRoute}">${copy.product}</a><a class="doral-reference-detail__back" href="${referencesRoute}#${language === 'sl' ? 'les' : language === 'hr' ? 'drvo' : 'wood'}">${copy.back}</a></div></section>
+    </div>
+  </main>`;
+  html = replaceElement(html, /<(div)\b[^>]*\bdata-elementor-type="single-post"[^>]*>/i, content);
+  html = html.replaceAll('Hotel Bohinj', copy.title);
+  html = html.replaceAll('Hotel%20Bohinj%20-%20DO-RAL%20d.o.o.', encodeURIComponent(`${copy.title} - DO-RAL d.o.o.`));
+  html = html.replaceAll('https:\\/\\/doral.si\\/wp-content\\/uploads\\/2021\\/04\\/hotel-bohinj.jpg', 'https:\\/\\/doral.si\\/media\\/references\\/sportna-dvorana-rakican.jpg');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${copy.title} - DO-RAL d.o.o.</title>`);
+  html = html.replace(/<meta\b[^>]*property="og:title"[^>]*>/i, `<meta property="og:title" content="${copy.title} - DO-RAL d.o.o.">`);
+  html = html.replace(/<meta\b[^>]*property="og:image"[^>]*>/i, `<meta property="og:image" content="${rakicanReference.image}">`);
+  html = html.replace(/<meta\b[^>]*property="og:image:width"[^>]*>/i, '<meta property="og:image:width" content="960">');
+  html = html.replace(/<meta\b[^>]*property="og:image:height"[^>]*>/i, '<meta property="og:image:height" content="720">');
+  html = html.replace(/<link\b[^>]*(?:\brel="canonical"|\bhreflang=)[^>]*>\s*/gi, '');
+  html = html.replace('</head>', `<link rel="alternate" hreflang="sl" href="${rakicanReference.routes.sl}"><link rel="alternate" hreflang="en" href="${rakicanReference.routes.en}"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: copy.title, description: copy.description, image: rakicanReference.image, locationCreated: copy.locationValue, dateCreated: '2026', about: { '@type': 'Product', name: 'NORFLAM® W310 NT Deco', url: productRoute } })}</script></head>`);
+  return html;
 }
 
 const publicationSectionIds = {
@@ -656,6 +744,7 @@ export function customizePage(source, route) {
   </div>`);
   html = enlargeFooterCertifications(html);
   html = updateFooter(html);
+  html = rakicanReferencePage(html, route);
   if (route === '/' || route === '/en/' || route === '/hr/') {
     html = updateHomeVideo(html);
     html = updateHomeStatistics(html, english);
@@ -683,7 +772,14 @@ export function customizePage(source, route) {
     html = html.replace(/<script>\s*var wrapper = document\.querySelector\('\.woocommerce-loop-product__wrapper'\);[\s\S]*?<\/script>/gi, '');
   }
   html = html.replaceAll('NORDTREAT', 'TREET').replaceAll('Nordtreat', 'Treet').replaceAll('20 let', '23 let').replaceAll('20 years', '23 years').replaceAll('22 let', '23 let').replaceAll('22 years', '23 years');
-  return enhanceInternationalPage(html, route, { croatian });
+  html = enhanceInternationalPage(html, route, { croatian });
+  if (Object.values(rakicanReference.routes).includes(route)) {
+    const language = referenceLanguage(route, english, croatian);
+    const description = rakicanReference.copy[language].description;
+    html = html.replace(/<meta\b[^>]*name="description"[^>]*>/i, `<meta name="description" content="${description}">`);
+    html = html.replace(/<meta\b[^>]*property="og:description"[^>]*>/i, `<meta property="og:description" content="${description}">`);
+  }
+  return html;
 }
 
 export function aviationPage(source, english = false) {

@@ -915,15 +915,42 @@ body.single-product .elementor-location-single .elementor-column:nth-child(2) > 
 .doral-reference-section__title { position: relative; margin: 0 0 36px; padding-bottom: 16px; color: #002b45; font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.15; }
 .doral-reference-section__title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 82px; height: 5px; background: linear-gradient(90deg, #000 72%, #f53343 72%); border-radius: 999px; }
 .doral-reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.doral-rakican-reference-card img { display: block; width: 100%; aspect-ratio: 723 / 441; object-fit: cover; object-position: center 45%; }
+
+/* Reference detail: Rakičan Sports Hall. */
+.doral-reference-detail { width: min(1320px, calc(100% - 48px)); margin: 0 auto; padding: 46px 0 96px; color: #041c2c; }
+.doral-reference-detail__breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 48px; color: #64727a; font-size: 14px; }
+.doral-reference-detail__breadcrumb a { color: #041c2c; text-decoration: underline; text-underline-offset: 3px; }
+.doral-reference-detail__header { max-width: 930px; margin-bottom: 42px; }
+.doral-reference-detail__header p { margin: 0 0 12px; color: #f53343; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.doral-reference-detail__header h1 { margin: 0; color: #041c2c; font-size: clamp(42px, 6vw, 78px); line-height: 1.05; letter-spacing: -.035em; }
+.doral-reference-detail__layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); align-items: start; gap: clamp(40px, 6vw, 88px); }
+.doral-reference-detail__image { margin: 0; }
+.doral-reference-detail__image img { display: block; width: 100%; height: auto; background: #e9eef0; }
+.doral-reference-detail__image figcaption { margin-top: 9px; color: #6a747a; font-size: 13px; }
+.doral-reference-detail__lead { margin: 0 0 30px; color: #334955; font-size: clamp(18px, 2vw, 22px); line-height: 1.65; }
+.doral-reference-detail__content dl { margin: 0; border-top: 1px solid #d5dfe3; }
+.doral-reference-detail__content dl > div { display: grid; grid-template-columns: minmax(125px, .8fr) minmax(0, 1.2fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid #d5dfe3; }
+.doral-reference-detail__content dt { color: #65757e; font-size: 14px; font-weight: 600; }
+.doral-reference-detail__content dd { margin: 0; color: #041c2c; font-weight: 600; overflow-wrap: anywhere; }
+.doral-reference-detail__content dd a { color: #041c2c; text-decoration: underline; text-decoration-color: #f53343; text-underline-offset: 4px; }
+.doral-reference-detail__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 34px; }
+.doral-reference-detail__back { color: #041c2c; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 991px) {
   .doral-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doral-reference-detail__layout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 575px) {
   .doral-reference-section + .doral-reference-section { margin-top: 58px; }
   .doral-reference-section__title { margin-bottom: 28px; }
   .doral-reference-grid { grid-template-columns: 1fr; }
+  .doral-reference-detail { width: calc(100% - 32px); padding: 30px 0 64px; }
+  .doral-reference-detail__breadcrumb { margin-bottom: 32px; }
+  .doral-reference-detail__header { margin-bottom: 28px; }
+  .doral-reference-detail__content dl > div { grid-template-columns: 1fr; gap: 6px; }
+  .doral-reference-detail__actions { align-items: flex-start; flex-direction: column; }
 }
 .doral-language-switcher {
   position: fixed;

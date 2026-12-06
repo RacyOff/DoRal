@@ -797,6 +797,12 @@
       "title": "Hotel Bohinj - DO-RAL d.o.o."
     },
     {
+      "url": "https://doral.si/portfolio/sportna-dvorana-rakican/",
+      "route": "/portfolio/sportna-dvorana-rakican/",
+      "file": "portfolio__hotel-bohinj.html",
+      "title": "Športna dvorana Rakičan - DO-RAL d.o.o."
+    },
+    {
       "url": "https://doral.si/portfolio/hotel-soca/",
       "route": "/portfolio/hotel-soca/",
       "file": "portfolio__hotel-soca.html",
@@ -1689,6 +1695,12 @@
       "route": "/en/portfolio/hotel-bohinj/",
       "file": "en__portfolio__hotel-bohinj.html",
       "title": "Hotel Bohinj - DO-RAL d.o.o."
+    },
+    {
+      "url": "https://doral.si/en/portfolio/rakican-sports-hall/",
+      "route": "/en/portfolio/rakican-sports-hall/",
+      "file": "en__portfolio__hotel-bohinj.html",
+      "title": "Rakičan Sports Hall - DO-RAL d.o.o."
     },
     {
       "url": "https://doral.si/en/portfolio/hotel-soca/",
