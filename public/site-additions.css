@@ -90,6 +90,7 @@ html[lang^="hr"] body.home .elementor .elementor-element.elementor-element-9f0f5
 }
 .elementor .elementor-element.elementor-element-9f0f5f3 .special-text-effect-stroke,
 .elementor .elementor-element.elementor-element-5c39e32 .special-text-effect-stroke { opacity: 0.75; -webkit-text-stroke: 2px #c92332; }
+.elementor .doral-mix-gallery-centered > .elementor-container > .elementor-row { justify-content: center; }
 @media (min-width: 992px) {
   .elementor .elementor-section.doral-topics-bottom-row > .elementor-container > .elementor-row > .elementor-column { width: 25%; }
 }

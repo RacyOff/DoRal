@@ -1,0 +1,21 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { coatingsOverviewPage, customizePage } from '../lib/customize-page.mjs';
+
+const { language = 'sl' } = Astro.props;
+const sourceFile = language === 'sl' ? 'brosure-in-letaki.html' : 'en__brochures-and-flyers.html';
+const source = await fs.readFile(path.join(process.cwd(), 'src/data/mirrored', sourceFile), 'utf8');
+const html = customizePage(coatingsOverviewPage(source, language), Astro.url.pathname);
+const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
+const bodyTag = html.match(/<body([^>]*)>/i)?.[1] ?? '';
+const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? '';
+---
+<!doctype html>
+<html lang={language === 'hr' ? 'hr-HR' : language === 'en' ? 'en-US' : 'sl-SI'}>
+  <head><Fragment set:html={head} /></head>
+  <body {...Object.fromEntries([...bodyTag.matchAll(/([^\s=]+)=["']([^"']*)["']/g)].map(m => [m[1], m[2]]))}>
+    <Fragment set:html={body} />
+    <script is:inline src="/local-search.js"></script>
+  </body>
+</html>

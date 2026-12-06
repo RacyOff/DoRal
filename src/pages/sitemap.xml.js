@@ -18,6 +18,7 @@ export function GET() {
     ['/kategorija-izdelka/barve-in-premazi-za-les/zunanji-premazi/protipozarna-lesna-zascita/', '/en/product-category/paints-and-coatings-for-wood/external-coatings/fire-protection-for-wood/'],
     ['/brosure-in-letaki/les/', '/en/brochures-and-flyers/wood/'],
     ['/brosure-in-letaki/kovina/', '/en/brochures-and-flyers/metal/'],
+    ['/barve-in-premazi/', '/en/paints-and-coatings/'],
   ];
   const customRoutes = customPairs.flatMap(([sl, en]) => [sl, en, en.replace(/^\/en\//, '/hr/')]);
   const unique = [...new Set([...routes, ...croatian, ...customRoutes])];

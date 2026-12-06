@@ -170,6 +170,34 @@ export const publicationRoutes = {
   enMetal: '/en/brochures-and-flyers/metal/',
 };
 
+export const coatingsOverviewRoutes = {
+  sl: '/barve-in-premazi/',
+  en: '/en/paints-and-coatings/',
+  hr: '/hr/paints-and-coatings/',
+};
+
+const mixSystemRoutes = new Set([
+  '/kategorija-izdelka/barve-in-premazi-za-les/notranji-premazi/splosna-uporaba/mix-sistem/',
+  '/en/product-category/paints-and-coatings-for-wood/internal-coatings/general-use/mix-system/',
+  '/hr/product-category/paints-and-coatings-for-wood/internal-coatings/general-use/mix-system/',
+]);
+
+function addCoatingsOverviewLink(html, route) {
+  const destination = route.startsWith('/hr/')
+    ? coatingsOverviewRoutes.hr
+    : route.startsWith('/en/')
+      ? coatingsOverviewRoutes.en
+      : coatingsOverviewRoutes.sl;
+  const menuId = route.startsWith('/en/') || route.startsWith('/hr/')
+    ? 'menu-item-19939'
+    : 'menu-item-15156';
+  const linked = html
+    .replaceAll('href="/#premazi"', `href="${destination}"`)
+    .replaceAll("href='/#premazi'", `href='${destination}'`);
+  const menuLink = new RegExp(`(<li\\b[^>]*\\b${menuId}\\b[^>]*>\\s*<a\\b[^>]*\\bhref=)(["'])#\\2`, 'g');
+  return linked.replace(menuLink, (_match, opening, quote) => `${opening}${quote}${destination}${quote}`);
+}
+
 function addPublicationLinks(html, route, english) {
   const routes = english
     ? { overview: publicationRoutes.enOverview, wood: publicationRoutes.enWood, metal: publicationRoutes.enMetal }
@@ -674,6 +702,82 @@ export function publicationPage(source, material = 'overview', english = false, 
   return html;
 }
 
+function coatingsOverview(language = 'sl') {
+  const routes = language === 'sl'
+    ? {
+        wood: woodCategoryRoutes.sl.root,
+        metal: '/kategorija-izdelka/barve-in-premazi-za-kovino/',
+        woodBranches: [
+          ['Notranji premazi', woodCategoryRoutes.sl.internal],
+          ['Zunanji premazi', woodCategoryRoutes.sl.external],
+          ['Protipožarna zaščita', woodCategoryRoutes.sl.fire],
+        ],
+        metalBranches: [
+          ['Konstrukcije', '/kategorija-izdelka/barve-in-premazi-za-kovino/konstrukcije/'],
+          ['Energetika', '/kategorija-izdelka/barve-in-premazi-za-kovino/energetika/'],
+          ['Transport', '/kategorija-izdelka/barve-in-premazi-za-kovino/transport-strojegradnja-rudarstvo/'],
+          ['Ladijski program', '/kategorija-izdelka/barve-in-premazi-za-kovino/ladijski-program/'],
+          ['Protipožarna zaščita', '/kategorija-izdelka/barve-in-premazi-za-kovino/pasivna-protipozarna-zascita/'],
+          ['Letalski program', aviationRoutes.sl],
+        ],
+      }
+    : {
+        wood: language === 'hr' ? woodCategoryRoutes.hr.root : woodCategoryRoutes.en.root,
+        metal: `/${language}/product-category/paints-and-coatings-for-metal/`,
+        woodBranches: [
+          [language === 'hr' ? 'Unutarnji premazi' : 'Interior coatings', `/${language}/product-category/paints-and-coatings-for-wood/internal-coatings/`],
+          [language === 'hr' ? 'Vanjski premazi' : 'Exterior coatings', `/${language}/product-category/paints-and-coatings-for-wood/external-coatings/`],
+          [language === 'hr' ? 'Protupožarna zaštita' : 'Fire protection', `/${language}/product-category/paints-and-coatings-for-wood/fire-protection-for-wood/`],
+        ],
+        metalBranches: [
+          [language === 'hr' ? 'Konstrukcije' : 'Constructions', `/${language}/product-category/paints-and-coatings-for-metal/constructions/`],
+          [language === 'hr' ? 'Energetika' : 'Energy', `/${language}/product-category/paints-and-coatings-for-metal/energetics/`],
+          ['Transport', `/${language}/product-category/paints-and-coatings-for-metal/transport-mechanical-engineering-mining/`],
+          [language === 'hr' ? 'Brodski program' : 'Marine program', `/${language}/product-category/paints-and-coatings-for-metal/ship-program/`],
+          [language === 'hr' ? 'Protupožarna zaštita' : 'Fire protection', `/${language}/product-category/paints-and-coatings-for-metal/passive-fire-protection/`],
+          [language === 'hr' ? 'Zrakoplovni program' : 'Aviation programs', aviationRoutes[language]],
+        ],
+      };
+  const content = language === 'hr'
+    ? {
+        aria: 'Odaberite vrstu premaza', woodEyebrow: 'Premazi za drvo', wood: 'Drvo', woodText: 'Premazi i sustavi zaštite za unutarnje i vanjske drvene površine.',
+        metalEyebrow: 'Premazi za metal', metal: 'Metal', metalText: 'Industrijski premazi i sustavi zaštite za različite metalne površine.', view: 'Pogledaj sve',
+        woodAlt: 'Drvena fasada', metalAlt: 'Zaštitni premazi na metalnoj konstrukciji',
+      }
+    : language === 'en'
+      ? {
+          aria: 'Choose a coating category', woodEyebrow: 'Coatings for wood', wood: 'Wood', woodText: 'Coatings and protection systems for interior and exterior wooden surfaces.',
+          metalEyebrow: 'Coatings for metal', metal: 'Metal', metalText: 'Industrial coatings and protection systems for a wide range of metal surfaces.', view: 'View all',
+          woodAlt: 'Wooden facade', metalAlt: 'Protective coatings on a metal structure',
+        }
+      : {
+          aria: 'Izberite vrsto premazov', woodEyebrow: 'Premazi za les', wood: 'Les', woodText: 'Premazi in zaščitni sistemi za notranje ter zunanje lesene površine.',
+          metalEyebrow: 'Premazi za kovino', metal: 'Kovina', metalText: 'Industrijski premazi in zaščitni sistemi za različne kovinske površine.', view: 'Poglej vse',
+          woodAlt: 'Lesena fasada', metalAlt: 'Zaščitni premazi na kovinski konstrukciji',
+        };
+  const arrow = '<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M1 1l10 10M3 11h8V3"></path></svg>';
+  const branchLinks = (items) => items.map(([label, href]) => `<a href="${href}">${label}</a>`).join('');
+  return `<section class="doral-publication-overview doral-coatings-overview" aria-label="${content.aria}"><div class="doral-publication-overview__grid">
+    <article class="doral-publication-overview__card"><a class="doral-publication-overview__image" href="${routes.wood}"><img src="/media/zunanji-premazi.jpg" width="520" height="350" alt="${content.woodAlt}" loading="lazy"></a><div class="doral-publication-overview__content"><p class="doral-publication-overview__eyebrow">${content.woodEyebrow}</p><h2><a href="${routes.wood}">${content.wood}</a></h2><p>${content.woodText}</p><div class="doral-publication-overview__links">${branchLinks(routes.woodBranches)}</div><a class="doral-publication-overview__button" href="${routes.wood}">${content.view}${arrow}</a></div></article>
+    <article class="doral-publication-overview__card"><a class="doral-publication-overview__image" href="${routes.metal}"><img src="/media/naftna-industrija.jpg" width="520" height="350" alt="${content.metalAlt}" loading="lazy"></a><div class="doral-publication-overview__content"><p class="doral-publication-overview__eyebrow">${content.metalEyebrow}</p><h2><a href="${routes.metal}">${content.metal}</a></h2><p>${content.metalText}</p><div class="doral-publication-overview__links">${branchLinks(routes.metalBranches)}</div><a class="doral-publication-overview__button" href="${routes.metal}">${content.view}${arrow}</a></div></article>
+  </div></section>`;
+}
+
+export function coatingsOverviewPage(source, language = 'sl') {
+  let html = publicationPage(source, 'overview', language !== 'sl');
+  html = replaceElement(html, /<(section)\b[^>]*class="[^"]*\bdoral-publication-overview\b[^"]*"[^>]*>/i, coatingsOverview(language));
+  const title = language === 'hr' ? 'Boje i premazi' : language === 'en' ? 'Paints and coatings' : 'Barve in premazi';
+  const titlePattern = new RegExp(`<(section)\\b[^>]*\\bdata-id="${publicationSectionIds.title}"[^>]*>`, 'i');
+  const titleRange = elementRange(html, titlePattern);
+  const titleSection = html.slice(titleRange.start, titleRange.end).replace(/(<h2 class="elementor-heading-title elementor-size-default">)[\s\S]*?(<\/h2>)/i, `$1${title}$2`);
+  html = html.slice(0, titleRange.start) + titleSection + html.slice(titleRange.end);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title} - DO-RAL d.o.o.</title>`)
+    .replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${coatingsOverviewRoutes[language]}">`)
+    .replace(/<link rel="alternate" hreflang="sl"[^>]*>/i, `<link rel="alternate" hreflang="sl" href="${coatingsOverviewRoutes.sl}">`)
+    .replace(/<link rel="alternate" hreflang="en"[^>]*>/i, `<link rel="alternate" hreflang="en" href="${coatingsOverviewRoutes.en}">`);
+  return html.replace('</head>', `<link rel="alternate" hreflang="hr" href="${coatingsOverviewRoutes.hr}">\n</head>`);
+}
+
 function updateHomeVideo(html) {
   // Use the same presentation video as the existing Vimeo widget.
   const video = html.match(/<iframe\b[^>]*src="https:\/\/player\.vimeo\.com\/video\/(\d+)\?[^"\n]*?\bh=([\w]+)[^"\n]*"/);
@@ -792,6 +896,14 @@ function updateFooter(html) {
   return sparkContainer.test(html) ? replaceElement(html, sparkContainer, '') : html;
 }
 
+function updateMixSystemPage(html) {
+  html = replaceElement(html, /<(div)\b[^>]*\bdata-id="1ea6374"[^>]*>/i, '');
+  return html.replace(
+    /(<section\b[^>]*class=")([^"]*\belementor-element-cfcba0f\b[^"]*)(")/i,
+    '$1$2 doral-mix-gallery-centered$3',
+  );
+}
+
 function updateHomeStatistics(html, english) {
   const statistics = [
     ['e6a3745', 1000, english ? 'Completed<br />projects' : 'Dokončanih<br />projektov'],
@@ -832,11 +944,12 @@ function updateHomePartners(html, english) {
 export function customizePage(source, route) {
   const croatian = route.startsWith('/hr/');
   const english = route.startsWith('/en/') || croatian;
-  let html = fixCategoryOverviewLinks(addReferenceLinks(addPublicationLinks(addAviationLinks(addFireProtectionLinks(source, english), english), route, english), route, english, croatian));
+  let html = addCoatingsOverviewLink(fixCategoryOverviewLinks(addReferenceLinks(addPublicationLinks(addAviationLinks(addFireProtectionLinks(source, english), english), route, english), route, english, croatian)), route);
   if (route === '/kategorija-izdelka/barve-in-premazi-za-kovino/' || route === '/en/product-category/paints-and-coatings-for-metal/' || route === '/hr/product-category/paints-and-coatings-for-metal/') html = addAviationCategoryCard(html, english, croatian);
   if ([woodCategoryRoutes.sl.root, woodCategoryRoutes.en.root, woodCategoryRoutes.hr.root].includes(route)) html = addWoodFireCategoryCard(html, route, english, croatian);
   if (route === publicationRoutes.overview || route === publicationRoutes.enOverview) html = publicationPage(html, 'overview', english);
   if (route === referenceRoutes.sl || route === referenceRoutes.en || route === referenceRoutes.hr) html = splitReferencePage(html, english, croatian);
+  if (mixSystemRoutes.has(route)) html = updateMixSystemPage(html);
   html = html.replace('</head>', '<link rel="stylesheet" href="/site-additions.css">\n<link rel="stylesheet" href="/responsive.css">\n</head>');
   html = html.replace('</body>', '<script src="/responsive.js" defer></script>\n</body>');
   html = html.replace('</body>', '<script src="/category-navigation.js" defer></script>\n</body>');
