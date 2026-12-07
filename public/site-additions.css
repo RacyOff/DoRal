@@ -1,7 +1,7 @@
 .doral-aviation-page, .doral-aviation-page * { box-sizing: border-box; }
-body.home [id^="rev_slider_"][id$="_wrapper"] { visibility: visible !important; background: #041c2c url('/media/home-video-poster.jpg') center center / cover no-repeat !important; }
-body.home [id^="rev_slider_"][id$="_wrapper"] rs-module, body.home [id^="rev_slider_"][id$="_wrapper"] rs-slides, body.home [id^="rev_slider_"][id$="_wrapper"] rs-slide { background: transparent url('/media/home-video-poster.jpg') center center / cover no-repeat; }
-body.home [id^="rev_slider_"][id$="_wrapper"] .rev-slidebg[src*="home-video-poster"] { visibility: visible !important; opacity: 1 !important; }
+body.home [id^="rev_slider_"][id$="_wrapper"] { visibility: visible !important; background: #041c2c url('/media/home-video-poster-zgradba.jpg') center center / cover no-repeat !important; }
+body.home [id^="rev_slider_"][id$="_wrapper"] rs-module, body.home [id^="rev_slider_"][id$="_wrapper"] rs-slides, body.home [id^="rev_slider_"][id$="_wrapper"] rs-slide { background: transparent url('/media/home-video-poster-zgradba.jpg') center center / cover no-repeat; }
+body.home [id^="rev_slider_"][id$="_wrapper"] .rev-slidebg[src*="home-video-poster-zgradba"] { visibility: visible !important; opacity: 1 !important; }
 .doral-aviation-hero { padding: 65px 40px 85px; background: linear-gradient(#ffffff94, #ffffff94), url('/media/FIA_SAAB.jpg') center 58% / cover; }
 .doral-aviation-hero h1 { max-width: 1360px; margin: 0 auto; padding: 0 10px; color: #041c2c; font-size: clamp(38px, 4.2vw, 60px); font-weight: 700; line-height: 1.2; }
 .doral-aviation-body { position: relative; width: calc(100% - 80px); max-width: 1360px; margin: -30px auto 100px; padding: 70px 50px; background: #fff; box-shadow: 2px 0 20px #80808080; }
