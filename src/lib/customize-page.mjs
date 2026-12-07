@@ -782,7 +782,7 @@ function updateHomeVideo(html) {
   // Use the same presentation video as the existing Vimeo widget.
   const video = html.match(/<iframe\b[^>]*src="https:\/\/player\.vimeo\.com\/video\/(\d+)\?[^"\n]*?\bh=([\w]+)[^"\n]*"/);
   if (!video) throw new Error('Missing home presentation video');
-  const poster = '/media/home-video-poster-zgradba.jpg';
+  const poster = '/media/home-video-poster-zgradba.png';
   const resourceHints = `<link rel="preconnect" href="https://player.vimeo.com" crossorigin>\n<link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>\n<link rel="preload" as="image" href="${poster}" fetchpriority="high">\n`;
   const prepared = html
     .replaceAll('/media/home-video-placeholder.svg', poster)
