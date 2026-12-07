@@ -779,7 +779,7 @@ export function coatingsOverviewPage(source, language = 'sl') {
 }
 
 function updateHomeVideo(html) {
-  const poster = '/media/home-video-poster-zgradba.png';
+  const poster = '/media/home-video-poster-zgradba.jpg';
   const heroVideo = '/media/doral-optimiziran.mp4';
   const resourceHints = `<link rel="preconnect" href="https://player.vimeo.com" crossorigin>\n<link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>\n<link rel="preload" as="image" href="${poster}" fetchpriority="high">\n<link rel="preload" as="video" href="${heroVideo}" type="video/mp4">\n`;
   const prepared = html
