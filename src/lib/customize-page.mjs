@@ -779,16 +779,14 @@ export function coatingsOverviewPage(source, language = 'sl') {
 }
 
 function updateHomeVideo(html) {
-  // Use the same presentation video as the existing Vimeo widget.
-  const video = html.match(/<iframe\b[^>]*src="https:\/\/player\.vimeo\.com\/video\/(\d+)\?[^"\n]*?\bh=([\w]+)[^"\n]*"/);
-  if (!video) throw new Error('Missing home presentation video');
   const poster = '/media/home-video-poster-zgradba.png';
-  const resourceHints = `<link rel="preconnect" href="https://player.vimeo.com" crossorigin>\n<link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>\n<link rel="preload" as="image" href="${poster}" fetchpriority="high">\n`;
+  const heroVideo = '/media/doral-optimiziran.mp4';
+  const resourceHints = `<link rel="preconnect" href="https://player.vimeo.com" crossorigin>\n<link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>\n<link rel="preload" as="image" href="${poster}" fetchpriority="high">\n<link rel="preload" as="video" href="${heroVideo}" type="video/mp4">\n`;
   const prepared = html
     .replaceAll('/media/home-video-placeholder.svg', poster)
     .replace(`src="${poster}"`, `src="${poster}" fetchpriority="high"`)
     .replace('</head>', resourceHints + '</head>');
-  return prepared.replace(/<rs-bgvideo\b[\s\S]*?<\/rs-bgvideo>/, `<rs-bgvideo data-video="w:100%;h:100%;nse:false;l:true;ptimer:false;vfc:true;" data-vimeoid="${video[1]}" data-videoposter="${poster}" data-videoattributes="h=${video[2]}&amp;background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;playsinline=1&amp;autopause=0"></rs-bgvideo>`);
+  return prepared.replace(/<rs-bgvideo\b[\s\S]*?<\/rs-bgvideo>/, `<rs-bgvideo data-video="w:100%;h:100%;p:auto;ap:true;nse:false;l:true;ptimer:false;vfc:true;inl:true;" data-videomp4="${heroVideo}" data-videoposter="${poster}"></rs-bgvideo>`);
 }
 
 export function fireProtectionOverviewRoute(english = false) {
